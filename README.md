@@ -2,7 +2,18 @@
 
 **Lean 4.19.0 / CommonMark 0.31.2 / 公式例 652件中652件が HTML 完全一致**
 
-## 全文書の入力と構文木
+## 原文を一度だけ残す構文注釈
+
+[研究ノート](CommonMark-Surface.md)・[中心定理](CM/Surface.lean)・[主要定理の型](results/surface-statements.txt)
+
+**原文の各文字を一度だけ残し、構文タグを挿入した全文書の言語は IL にも MCFL にも属さない。** `CM.Surface.classification` は両方の非所属を外部の数学的仮定なしで証明する。`Faithful.lower_bounds` は同じ原文・木・定義の三射影を保つ任意の挿入位置に適用できる。
+
+- [構文解析](CM/Surface/Syntax.lean) は参照キーの存在を調べる。参照先の値を引く処理は [解釈](CM/Surface/Interpret.lean) に分けた。すべての入力で解釈後の木と HTML がそれぞれ `CM.parse` と `CM.toHtml` に一致する。
+- 非 IL 性には参照定義のない一段落で足りる。単独の `*` または `_` がテキスト葉として残ったことを表す `stray` とリンク・画像のタグを観測する。強調と角括弧から [スタックとカウンタの検査](CM/Surface/Obstruction.lean) を取り出し、[希少記号の定理](CM/Surface/SmithBound.lean) を適用する。
+- 非 MCFL 性には文書がコードブロック一つかどうかだけを使う。[フェンス入力族をタグで囲み直した言語](CM/Surface/NonMCFL.lean) では [10 規則の IG](CM/Surface/FenceIG.lean) を構成し、IL と MCFL を分離した。
+- 通常の `cm` は前版と[実行ファイル・規則出力が同一](results/surface-identity.txt)である。[HTML 変換の実測](results/surface-benchmark.txt)には各経路の処理内容を併記した。注釈の出力と参照解決前の木を確認するには `surface` を使う。全入力での三射影の証明とは別に、原文上の区間を [6,616 例で検査](test/SurfacePositions.lean) した。
+
+## 前版の原文と解決済み構文木の対
 
 [全文書の研究ノート](CommonMark-Whole.md)、[中心定理](CM/Whole.lean)、[主要定理の型](results/whole-statements.txt) に、入力と解決済み構文木を対にした言語の結果をまとめた。対象はリンク先の括弧に深さ上限を設けない `CM.Parses` である。
 
@@ -10,7 +21,7 @@
 - どちらも IL だと仮定すると、一種類の括弧の Dyck 言語を三重コピーした言語が IL になる。展開形式では[同一キーの3参照](CM/Whole/Obstruction.lean)、値共有形式では[定義と2個の直接リンク](CM/Whole/DirectProof.lean)を使って Lean で帰着を証明した。この三重コピーが IL に入らないという[既知の結果](https://arxiv.org/pdf/2405.08988#page=8)を適用すると、両形式の非 IL 性が従う。文献の定理自体は未形式化で、`both_not_indexed_of_triple` の明示的な引数である。
 - [強調の反復照合](CM/Whole/Emphasis.lean)、[参照の遅延解決](CM/Whole/Deferred.lean)、[優先順位](CM/Whole/Priority.lean)の検査を中間表現上の IG として分離した。[同じ文書に対する導出](CM/Whole/Analysis.lean)が元の解析結果と一致する。これらの検査を通常の HTML 変換時に追加実行する必要はない。
 
-通常の HTML 出力用の規則は直前の版 `308b93e` と同一である。CPU 時間の中央値の変化は[11組の計測](results/whole-benchmark.txt)で +5.3%、[21組の計測](results/whole-benchmark-long.txt)で −3.3% だった。測定条件と各符号化の適用範囲は研究ノートに記した。
+この実験で使った `347b6c7` の HTML 出力用の規則はその前の版 `308b93e` と同一である。CPU 時間の中央値の変化は[11組の計測](results/whole-benchmark.txt)で +5.3%、[21組の計測](results/whole-benchmark-long.txt)で −3.3% だった。測定条件と各符号化の適用範囲は研究ノートに記した。
 
 ## 木クエリの分離
 
@@ -43,7 +54,7 @@ lake exe spec
 sh scripts/check.sh
 ```
 
-[検査スクリプト](scripts/check.sh) は同梱した公式 JSON の SHA-256、ビルド、652例、回帰試験、拡張の正負例、字句境界、全文書の符号化、2種類のコピーの帰着例、288宣言の依存公理、IG の正負例、AST の比較、インライン、実行ファイルを介した HTML 再検証を扱う。[クリーンビルドの記録](results/clean-build.txt) と [公理の一覧](results/axioms.txt) を参照。例ごとの HTML のハッシュは [spec-details.jsonl](results/spec-details.jsonl) にある。次のコマンドで同じ形式を出力できる。
+[検査スクリプト](scripts/check.sh) は同梱した公式 JSON の SHA-256、ビルド、652例、回帰試験、拡張の正負例、字句境界、全文書の符号化、2種類のコピーの帰着例、構文注釈と位置、19,608通りの操作列、391宣言の依存公理、IG の正負例、AST の比較、インライン、実行ファイルを介した HTML 再検証を扱う。[クリーンビルドの記録](results/clean-build.txt) と [公理の一覧](results/axioms.txt) を参照。例ごとの HTML のハッシュは [spec-details.jsonl](results/spec-details.jsonl) にある。次のコマンドで同じ形式を出力できる。
 
 ```sh
 python3 scripts/spec_details.py > my-results.jsonl
@@ -53,6 +64,15 @@ cmp my-results.jsonl results/spec-details.jsonl
 `Test.lean` は全652件の連番と出力を検査する。比較用に前版の `CM.parse` も走らせるが、その結果は HTML の作成には使わない。`spec_details.py` は番号や期待値を渡さず、Markdown のみを `cm --jsonl` に送る。
 
 ## コマンドライン
+
+`surface` は引数なしで JSON 配列を返す。各要素は原文の 1 文字または構文タグである。`--pretty` は目視用、`--tree` は解釈前の抽象構文木、`--html` は解釈後の HTML を出力する。`--jsonl` と `--html-jsonl` はそれぞれ注釈と HTML の一括処理用である。
+
+```sh
+printf '[x]: p(())\n\n[x] [x]' | .lake/build/bin/surface --pretty
+printf '%s' '*a*' | .lake/build/bin/surface
+```
+
+以下は既存の `cm` の使用例である。
 
 ```sh
 printf '%s\n' '+ + ~~~' '    x' '    y' | .lake/build/bin/cm --ast
@@ -101,7 +121,10 @@ def sampleWord := "+ + ~~~\n    x\n    y\n"
 
 | 対象 | ファイル |
 |---|---|
-| 全文書の定理と符号化 | [Whole](CM/Whole.lean)・[Code](CM/Whole/Code.lean)・[Read](CM/Whole/Read.lean)・[Sharing](CM/Whole/Sharing.lean) |
+| 原文の構文注釈と射影 | [Surface](CM/Surface.lean)・[Annotation](CM/Surface/Annotation.lean)・[Outline](CM/Surface/Outline.lean)・[Weave](CM/Surface/Weave.lean) |
+| 強調と角括弧の帰着 | [Tokens](CM/Surface/Tokens.lean)・[MachineScan](CM/Surface/MachineScan.lean)・[MachineEmph](CM/Surface/MachineEmph.lean)・[Rounds](CM/Surface/Rounds.lean)・[Rare](CM/Surface/Rare.lean)・[NonIndexed](CM/Surface/NonIndexed.lean) |
+| IG の希少記号 | [Core](CM/Surface/SmithCore.lean)・[Profile](CM/Surface/SmithProfile.lean)・[Path](CM/Surface/SmithPath.lean)・[Pump](CM/Surface/SmithPump.lean)・[Bound](CM/Surface/SmithBound.lean) |
+| 解決済み構文木の定理と符号化 | [Whole](CM/Whole.lean)・[Code](CM/Whole/Code.lean)・[Read](CM/Whole/Read.lean)・[Sharing](CM/Whole/Sharing.lean) |
 | 全文書の非 MCFL 性 | [Graph](CM/Whole/Graph.lean)・[Lower](CM/Whole/Lower.lean) |
 | 参照・直接リンクの帰着 | [Triplicate](CM/Whole/Triplicate.lean)・[Obstruction](CM/Whole/Obstruction.lean)・[DirectProof](CM/Whole/DirectProof.lean)・[DyckMCFL](CM/Whole/DyckMCFL.lean) |
 | 選択、強調、定義抽出と参照 | [Opening](CM/Whole/Opening.lean)・[Priority](CM/Whole/Priority.lean)・[Emphasis](CM/Whole/Emphasis.lean)・[References](CM/Whole/References.lean)・[Deferred](CM/Whole/Deferred.lean)・[Analysis](CM/Whole/Analysis.lean) |
@@ -131,8 +154,10 @@ npm install --prefix "$d" --ignore-scripts --no-audit --no-fund commonmark@0.31.
 export NODE_PATH="$d/node_modules"
 node scripts/differential.cjs
 python3 scripts/stress.py /path/to/libcmark.so --all > differences.jsonl
+python3 scripts/surface_differential.py /path/to/libcmark.so
 ```
 
+- [非 IL 性の帰着に使う19,624件](results/surface-differential.txt) は、Lean、cmark、commonmark.js で HTML が全件一致した。3実装ともスタックとカウンタによる判定に一致した。
 - [構成的に生成した1,843件](results/differential.txt) は commonmark.js との比較で全件一致した。開発中に差を確認し、引用の中断規則と自動リンクの扱いを調整した。独立なホールドアウトとはみなさない。
 - [疑似乱数による21,989件](results/stress.txt) は重複しうる。C と JS が一致した20,664件ではすべて Lean も一致した。残りは C のみと一致が464件、JS のみと一致が852件、[三者が異なる例](results/three-distinct.jsonl) が9件だった。[全差分](results/differences.jsonl) は入力を含む。C と JS のどちらかを常に正解とする評価ではない。
 - [文字表検査](results/unicode.txt) は Unicode 15.1.0 の `UnicodeData.txt` と `CaseFolding.txt` を同じディレクトリに置いて `python3 scripts/tables.py /path/to/ucd --check` で再実行できる。標準ビルドに Unicode データファイルは不要。

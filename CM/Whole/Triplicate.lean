@@ -39,7 +39,7 @@ private theorem extract_all (cs : Chars) (i : Nat) :
     rw [e]
     exact congrArg (c :: ·) (ih _)
 
-private theorem extract_string (c : Char) (cs : Chars) :
+theorem extract_string (c : Char) (cs : Chars) :
     (String.mk (c :: cs)).extract 0 (String.mk (c :: cs)).endPos = String.mk (c :: cs) := by
   have pos : 0 < bytes (c :: cs) := by
     rw [bytes,String.utf8ByteSize.go]
@@ -83,7 +83,7 @@ private theorem prev_get_aux (cs : Chars) (z : Char) (i : Nat) :
       · exact hg
       · simp only [ne_eq,String.Pos.mk.injEq]; omega
 
-private theorem prev_get (cs : Chars) (z : Char) :
+theorem prev_get (cs : Chars) (z : Char) :
     let s := String.mk (cs ++ [z])
     s.get (s.prev s.endPos) = z := by
   dsimp only
@@ -179,7 +179,7 @@ private theorem split_lf (u v line : Chars) (acc : Source) (h : '\n' ∉ u) :
     simp only [List.mem_cons, not_or] at h
     simp [splitLines, Ne.symm h.1, ih _ h.2]
 
-private theorem final_line (r line : Chars) (acc : Source)
+theorem final_line (r line : Chars) (acc : Source)
     (hn : line ≠ []) (clean : '\n' ∉ r) :
     splitLines r line acc = acc.push (line.reverse ++ r) := by
   induction r generalizing line with

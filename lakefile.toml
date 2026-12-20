@@ -1,6 +1,6 @@
 name = "commonmark"
 version = "0.2.0"
-defaultTargets = ["CM", "cm", "spec"]
+defaultTargets = ["CM", "cm", "spec", "surface"]
 
 [[lean_lib]]
 name = "CM"
@@ -16,3 +16,7 @@ root = "Test"
 [[lean_exe]]
 name = "indexed_checks"
 root = "test.IndexedCheck"
+
+[[lean_exe]]
+name = "surface"
+root = "SurfaceMain"

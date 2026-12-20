@@ -17,6 +17,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", required=True)
     parser.add_argument("--candidate", default=".lake/build/bin/cm")
+    parser.add_argument("--surface", action="store_true",
+                        help="use --html-jsonl on the candidate surface executable")
     parser.add_argument("--pairs", type=int, default=9)
     parser.add_argument("--cycles", type=int, default=3)
     args = parser.parse_args()
@@ -29,16 +31,17 @@ def main():
                       for e in spec).encode() * args.cycles
     expected = [e["html"] for e in spec] * args.cycles
 
-    def measure(exe):
+    def measure(command):
         start_cpu, start_wall = cpu(), time.monotonic()
-        buf = subprocess.check_output([exe, "--jsonl"], input=payload)
+        buf = subprocess.check_output(command, input=payload)
         row = (cpu() - start_cpu, time.monotonic() - start_wall)
         lines = buf.split(b"\n")
         if lines[-1] or [json.loads(line) for line in lines[:-1]] != expected:
-            raise ValueError(f"output mismatch from {exe}")
+            raise ValueError(f"output mismatch from {command}")
         return row
 
-    binaries = [args.baseline, args.candidate]
+    binaries = [[args.baseline, "--jsonl"],
+                [args.candidate, "--html-jsonl" if args.surface else "--jsonl"]]
     samples = [[], []]
     for binary in binaries:
         measure(binary)

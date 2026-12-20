@@ -1,0 +1,15 @@
+A  cm --jsonl (indexed derivation checks and attribute replay)
+B  surface --html-jsonl (syntax, interpretation and HTML)
+one warm-up each; 9 alternating pairs; 1956 documents per process; all HTML verified
+pair  order   base_cpu_s  new_cpu_s  base_wall_s new_wall_s
+   1     AB     0.685553   0.097631     1.374579   0.099292
+   2     BA     0.374609   0.097205     0.378716   0.099731
+   3     AB     0.447405   0.147457     0.450577   0.150455
+   4     BA     0.250371   0.165351     0.252428   0.166803
+   5     AB     0.282684   0.109558     0.285402   0.111543
+   6     BA     0.262977   0.102902     0.264367   0.104848
+   7     AB     0.287329   0.091945     0.287736   0.094614
+   8     BA     0.258230   0.084996     0.260075   0.087329
+   9     AB     0.257459   0.080221     0.258966   0.081433
+CPU median: 0.282684 -> 0.097631 s (-65.5%)
+wall median: 0.285402 -> 0.099731 s (-65.1%)

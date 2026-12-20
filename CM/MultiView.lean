@@ -21,14 +21,14 @@ def Observed (w : Chars) : Prop := ∃ ts, Parses (String.mk w) ts ∧ seesX ts
 theorem observed_parse (w : Chars) : Observed w ↔ seesX (parse (String.mk w)) := by
   simp [Observed, parses_iff]
 
-private def multiLines (n : Nat) (ms : List Nat) : Source :=
+def multiLines (n : Nat) (ms : List Nat) : Source :=
   (ticks n :: (ms.map ticks ++ [['x']])).toArray
 
-private theorem line_count (n : Nat) (ms : List Nat) :
+theorem line_count (n : Nat) (ms : List Nat) :
     (multiLines n ms).size = ms.length + 2 := by
   simp [multiLines]
 
-private theorem current_line {src : Source} {i : Nat} {xs : List Chars} {u : Chars}
+theorem current_line {src : Source} {i : Nat} {xs : List Chars} {u : Chars}
     (h : src.toList.drop i = u :: xs) : src[i]! = u := by
   have h' := congrArg List.head? h
   rw [List.head?_drop, Array.getElem?_toList] at h'
@@ -126,7 +126,7 @@ private theorem split_middle (ms : List Nat) (acc : Source) :
     rw [split_lf _ _ _ _ (by simp [ticks, List.mem_replicate]), ih]
     simp
 
-private theorem source_input (n : Nat) (ms : List Nat) :
+theorem source_input (n : Nat) (ms : List Nat) :
     splitSource (normalize (String.mk (source n ms))) = multiLines n ms := by
   have clean : ∀ c ∈ source n ms, c ≠ '\r' ∧ c ≠ '\x00' := by
     intro c h

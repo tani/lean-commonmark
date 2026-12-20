@@ -1,0 +1,33 @@
+CM.Surface.classification :
+  ¬CM.IG.Indexed language ∧ ¬CM.Whole.Lower.MCFL language ∧ ¬CM.Whole.Lower.Conventional language
+CM.Surface.Faithful.lower_bounds {render : CM.Chars → Word} (h : Faithful render) :
+  ¬CM.IG.Indexed (graph render) ∧ ¬CM.Whole.Lower.MCFL (graph render)
+CM.Surface.no_program : ¬∃ p, ∀ (w : List Letter), p.denotes w ↔ language w
+CM.Surface.source_annotate (xs : CM.Chars) : source (annotate xs) = xs
+CM.Surface.events_annotate (xs : CM.Chars) : events (annotate xs) = outline (parse { data := xs }).trees
+CM.Surface.bindings_annotate (xs : CM.Chars) : bindings (annotate xs) = defTrack (parse { data := xs })
+CM.Surface.unique (xs : CM.Chars) : ∃ w, language w ∧ source w = xs ∧ ∀ (v : Word), language v → source v = xs → v = w
+CM.Surface.check_iff (w : Word) (d : Document) : check w = some d ↔ language w ∧ d = parse { data := source w }
+CM.Surface.roundtrip (s : String) : Option.map interpret (check (annotate s.toList)) = some (CM.parse s)
+CM.Surface.checked_result (w : Word) (d : Document) (h : check w = some d) :
+  language w ∧
+    interpret d = CM.parse { data := source w } ∧ CM.Html.render (interpret d) = CM.toHtml { data := source w }
+CM.Surface.interpret_parse (s : String) : interpret (parse s) = CM.parse s
+CM.Surface.same_syntax (bs : List CM.Block) (w u : CM.Whole.References.Tape)
+  (h : List.map Prod.fst w = List.map Prod.fst u) : (build bs w).trees = (build bs u).trees
+CM.Surface.html_eq (s : String) : CM.Html.render (interpret (parse s)) = CM.toHtml s
+CM.IG.Smith.indexed_bounded {T : Type} {L : CM.IG.Lang T} (m : T → Bool) (h : CM.IG.Indexed L)
+  (rare : CM.IG.Smith.Rare m L) : ∃ K, ∀ (w : List T), L w → CM.IG.Smith.mass m w ≤ K
+CM.Surface.Machine.plain_not_indexed : ¬CM.IG.Indexed fun xs => Machine.plain (CM.parse { data := xs }) = true
+CM.Surface.Machine.safe_iff (w : List Machine.Op) :
+  Machine.safeList (CM.inlines ∅ { data := Machine.program w }) = true ↔ Machine.Valid w
+CM.Surface.Machine.loop_shape {n : Nat} {pairs : List (Nat × Nat)} (h : Machine.Valid (Machine.loop n pairs)) :
+  pairs.length = n ∧ ∀ (p : Nat × Nat), p ∈ pairs → n ≤ p.fst
+CM.Surface.Machine.rare : CM.IG.Smith.Rare Machine.mark Machine.runs
+CM.Surface.Machine.frequent (K : Nat) : ∃ w, Machine.runs w ∧ K < CM.IG.Smith.mass Machine.mark w
+CM.Surface.Faithful.machine {render : CM.Chars → Word} (h : Faithful render) (w : List Machine.Op) :
+  observer.slice Sum.getLeft? (graph render) (Machine.program w) ↔ Machine.Valid w
+CM.Surface.Faithful.fence {render : CM.Chars → Word} (h : Faithful render) (n : Nat) (ms : List Nat) (hn : 3 ≤ n) :
+  OnlyCode.read.slice Sum.getLeft? (graph render) (CM.Multi.source n ms) ↔ ∀ (m : Nat), m ∈ ms → m < n
+CM.Surface.fragment_separation : CM.IG.Indexed fragment ∧ ¬CM.Whole.Lower.MCFL fragment
+'CM.Surface.classification' depends on axioms: [propext, Classical.choice, Quot.sound]

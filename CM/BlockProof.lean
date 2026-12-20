@@ -223,7 +223,7 @@ theorem blocks_iff {src : String} {bs : List Block} {refs : Refs} :
 paragraph completion and for the early return taken by a setext heading.
 The product reflects the loop state elaborated by Lean's do notation. -/
 
-private theorem range_invariant {α β : Type} {r : Std.Range} {init : α}
+theorem range_invariant {α β : Type} {r : Std.Range} {init : α}
     {step : Nat → α → Id (ForInStep α)} {finish : α → Id β} {P : β → Prop}
     (inv : α → Prop) (h : inv init)
     (hi : ∀ i a, inv a → inv (step i a).value)

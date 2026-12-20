@@ -1,0 +1,6 @@
+Baseline 347b6c7804dd68dbbd97886110d20dd602baae4f and the clean build of the surface revision
+Lean 4.19.0 / Linux x86_64
+The native cm binaries are byte-identical (cmp).
+The cm --rules outputs are byte-identical (cmp).
+cm SHA-256       30396b42b825a8001194f008ce39960b389902bab469598301e89724489406ca
+rules SHA-256    44a8de859d2d1dbe2d902e1cfee35bfd22495db696c02f502f79c7fa136783c1
