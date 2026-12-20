@@ -1,0 +1,283 @@
+test/spec.json: OK
+✔ [1/6] Built CM.Base
+✔ [2/6] Built CM.Tables
+✔ [3/15] Built CM.Data
+✔ [5/20] Built CM.Indexed
+✔ [6/20] Built CM.PEG
+✔ [7/20] Built CM.Ext.Runtime
+✔ [8/20] Built CM.Judgment
+✔ [9/20] Built CM.PEGProof
+✔ [10/20] Built CM.Ext.Look
+✔ [11/20] Built CM.Ext.Priority
+✔ [12/20] Built CM.Ext.PEG
+✔ [13/20] Built CM.Ext.Probe
+✔ [14/20] Built CM.Ext.Lex
+✔ [15/20] Built CM.Lex
+✔ [16/20] Built CM.Inline
+✔ [17/20] Built CM.LexProof
+✔ [18/20] Built CM.InlineProof
+✔ [19/20] Built CM.SpanIG
+✔ [20/20] Built CM.SpanProof
+Build completed successfully.
+✔ [9/206] Built CM.Tree
+✔ [10/206] Built CM.Pumping
+✔ [11/206] Built CM.TypeOne
+✔ [12/206] Built CM.MCFG
+✔ [13/206] Built CM.Counter
+✔ [14/206] Built CM.Weight
+✔ [16/206] Built CM.Notation
+✔ [17/206] Built CM.IGSearch
+✔ [18/206] Built CM.Ext.Class
+✔ [19/206] Built CM.Ext.Hom
+✔ [20/206] Built CM.Ext.Attr
+✔ [21/206] Built CM.Ext.Stack
+✔ [22/206] Built CM.Whole.Dyck
+✔ [23/206] Built CM.Surface.Machine
+✔ [24/206] Built CM.Surface.Safe
+✔ [25/206] Built CM.Surface.SmithCore
+✔ [26/206] Built CM.Surface.Kind
+✔ [27/206] Built CM.Tables:c.o
+✔ [28/206] Built CM.Base:c.o
+✔ [29/206] Built CM.Data:c.o
+✔ [31/227] Built CM.PEG:c.o
+✔ [32/227] Built CM.Ext.Look:c.o
+✔ [33/227] Built CM.Judgment:c.o
+✔ [34/227] Built CM.PEGProof:c.o
+✔ [35/227] Built CM.Tree:c.o
+✔ [36/227] Built CM.Ext.Runtime:c.o
+✔ [37/227] Built CM.Surface.Kind:c.o
+✔ [38/227] Built CM.Indexed:c.o
+✔ [39/227] Built CM.Ext.Class:c.o
+✔ [40/227] Built CM.Ext.Hom:c.o
+✔ [43/227] Built CM.Ext.Guard
+✔ [44/227] Built CM.Ext.StackTest
+✔ [45/227] Built CM.Whole.Code
+✔ [46/227] Built CM.CFG
+✔ [47/227] Built CM.Html
+✔ [48/227] Built CM.Linearization
+✔ [49/227] Built CM.Bound
+✔ [50/227] Built CM.Whole.DyckGrammar
+✔ [51/227] Built CM.Whole.Direct
+✔ [52/227] Built CM.Surface.Protocol
+✔ [53/227] Built CM.Surface.Tokens
+✔ [54/227] Built CM.Surface.SmithProfile
+✔ [55/227] Built CM.Surface.SmithPath
+✔ [56/227] Built CM.Ext.Guard:c.o
+✔ [57/227] Built CM.Ext.Priority:c.o
+✔ [58/227] Built CM.Ext.PEG:c.o
+✔ [60/227] Built CM.Html:c.o
+✔ [61/227] Built CM.Whole.Code:c.o
+✔ [62/227] Built CM.Ext.Combined
+✔ [63/227] Built CM.Whole.Lossless
+✔ [64/227] Built CM.MCProjection
+✔ [65/227] Built CM.Surface.Rounds
+✔ [66/227] Built CM.Whole.Read
+✔ [67/227] Built CM.Surface.SmithPump
+✔ [68/227] Built CM.Ext.Probe:c.o
+✔ [70/227] Built CM.Ext.Language
+✔ [71/227] Built CM.Whole.Filter
+✔ [72/227] Built CM.Surface.Rare
+✔ [73/227] Built CM.Ext.Language:c.o
+✔ [74/227] Built CM.Ext.Lex:c.o
+✔ [75/227] Built CM.Surface.SmithBound
+✔ [76/227] Built CM.Surface.LoopFilter
+✔ [78/227] Built CM.Ext.Boundary
+✔ [79/227] Built CM.Extensions
+✔ [80/227] Built CM.Whole.DirectFilter
+✔ [81/227] Built CM.Surface.ProgramIG
+✔ [82/227] Built CM.Lex:c.o
+✔ [85/227] Built CM.Destination
+✔ [86/227] Built CM.Whole.DirectURL
+✔ [87/227] Built CM.Destination:c.o
+✔ [88/227] Built CM.LexProof:c.o
+✔ [89/227] Built CM.Ext.Body
+✔ [90/227] Built CM.Inline:c.o
+✔ [92/227] Built CM.Surface.MachineEmph
+✔ [93/227] Built CM.Ext.Delim
+✔ [94/227] Built CM.InlineProof:c.o
+✔ [95/227] Built CM.Block
+✔ [97/227] Built CM.Ext.Nearest
+✔ [98/227] Built CM.Surface.MachineScan
+✔ [99/227] Built CM.Block:c.o
+✔ [100/227] Built CM.SpanIG:c.o
+✔ [101/227] Built CM.Ext.Dash
+✔ [102/227] Built CM.Stable
+✔ [103/227] Built CM.Fence
+✔ [104/227] Built CM.Parser
+✔ [105/227] Built CM.PageRules
+✔ [107/227] Built CM.BlockProof
+✔ [108/227] Built CM.Parser:c.o
+✔ [109/227] Built CM.Ext.DelimValid
+✔ [110/227] Built CM.PageRules:c.o
+✔ [111/227] Built CM.Intersection
+✔ [112/227] Built CM.Multi
+✔ [113/227] Built CM.FencePump
+✔ [114/227] Built CM.FenceGrammar
+✔ [115/227] Built CM.FenceInput
+✔ [116/227] Built CM.Whole.Pool
+✔ [117/227] Built CM.FenceView
+✔ [118/227] Built CM.PagePlan
+✔ [119/227] Built CM.BlockProof:c.o
+✔ [120/227] Built CM.Grammar
+✔ [121/227] Built CM.Whole.DyckDef
+✔ [122/227] Built CM.PageProof
+✔ [123/227] Built CM.Ext.Indent
+✔ [124/227] Built CM.ParagraphProgress
+✔ [125/227] Built CM.Ext.Refs
+✔ [126/227] Built CM.MarkerWeight
+✔ [127/227] Built CM.LiteralProgress
+✔ [128/227] Built CM.SplitWeight
+✔ [129/227] Built CM.Whole.Pool:c.o
+✔ [130/227] Built CM.PagePlan:c.o
+✔ [131/227] Built CM.CFGIntersection
+✔ [132/227] Built CM.Whole.Emphasis
+✔ [133/227] Built CM.Nonsemi
+✔ [134/227] Built CM.MultiIG
+✔ [135/227] Built CM.PageIG
+✔ [136/227] Built CM.Grammar:c.o
+✔ [137/227] Built CM.Ext.Refs:c.o
+✔ [138/227] Built CM.Whole.DirectInline
+✔ [139/227] Built CM.DSL
+✔ [140/227] Built CM.Contextual
+✔ [141/227] Built CM.Whole.Triplicate
+✔ [142/227] Built CM.Whole.Trial
+✔ [143/227] Built CM.Whole.Opening
+✔ [144/227] Built CM.Ext.RefsLook
+✔ [145/227] Built CM.Consumption
+✔ [146/227] Built CM.Ext.Label
+✔ [147/227] Built CM.Ext.Tokens
+✔ [148/227] Built Test
+✔ [149/227] Built CM.ResolveProof
+✔ [150/227] Built CM.DSL:c.o
+✔ [151/227] Built CM.Ext.RefsLook:c.o
+✔ [152/227] Built CM.Ext.Label:c.o
+✔ [153/227] Built CM.PageIG:c.o
+✔ [154/227] Built CM.LowerBound
+✔ [155/227] Built CM.Trace
+✔ [156/227] Built CM.Surface.MachineBlock
+✔ [157/227] Built CM.Whole.Priority
+✔ [158/227] Built CM.Ext.Reference
+✔ [159/227] Built CM.DocumentIG
+✔ [160/227] Built Test:c.o
+✔ [161/227] Built CM.Ext.Reference:c.o
+✔ [162/227] Built CM.Trace:c.o
+✔ [163/227] Built CM.MultiView
+✔ [164/227] Built Main
+✔ [165/227] Built CM.Whole.References
+✔ [166/227] Built spec
+✔ [167/227] Built CM.Ext.CommonMark
+✔ [168/227] Built CM.Whole.References:c.o
+✔ [169/227] Built CM.RecognizeIG
+✔ [170/227] Built CM.Nested
+✔ [171/227] Built Main:c.o
+✔ [172/227] Built CM.MultiFSM
+✔ [173/227] Built CM.Surface.BlockSpans
+✔ [174/227] Built cm
+✔ [175/227] Built CM.Whole.Deferred
+✔ [176/227] Built CM.Surface.BlockSpans:c.o
+✔ [177/227] Built CM.NestedStable
+✔ [178/227] Built CM.NestedRows
+✔ [179/227] Built CM.NestedInput
+✔ [180/227] Built CM.NestedIG
+✔ [181/227] Built CM.NonMCFL
+✔ [182/227] Built CM.NestedOpen
+✔ [183/227] Built CM.MultiTag
+✔ [184/227] Built CM.Whole.Deferred:c.o
+✔ [185/227] Built CM.LiteralIG
+✔ [186/227] Built CM.NestedCounts
+✔ [187/227] Built CM.Conventional
+✔ [188/227] Built CM.NestedView
+✔ [189/227] Built CM.Surface.Syntax
+✔ [190/227] Built CM.FullParikh
+✔ [191/227] Built CM.Counted
+✔ [192/227] Built CM.Whole.Lower
+✔ [193/227] Built CM.NestedFSM
+✔ [194/227] Built CM.Surface.Outline
+✔ [195/227] Built CM.Surface.Syntax:c.o
+✔ [196/227] Built CM.Surface.InlineSpans
+✔ [197/227] Built CM.Surface.Interpret
+✔ [198/227] Built CM.Surface.FenceIG
+✔ [199/227] Built CM.Whole.Slice
+✔ [200/227] Built CM.IndexedResults
+✔ [201/227] Built CM.Surface.Outline:c.o
+✔ [202/227] Built CM.Surface.InlineSpans:c.o
+✔ [203/227] Built CM.Whole.Graph
+✔ [204/227] Built CM.Surface.Interpret:c.o
+✔ [205/227] Built CM.Surface.Weave
+✔ [206/227] Built CM.Surface.FenceTree
+✔ [207/227] Built CM.Surface.Obstruction
+✔ [208/227] Built CM.Whole.Analysis
+✔ [209/227] Built CM.Surface.Weave:c.o
+✔ [210/227] Built CM.Surface.Annotation
+✔ [211/227] Built CM.Whole.Restrict
+✔ [212/227] Built CM.Surface.Annotation:c.o
+✔ [213/227] Built CM.Surface.NonIndexed
+✔ [214/227] Built SurfaceMain
+✔ [215/227] Built CM.Whole.DyckMCFL
+✔ [216/227] Built CM.Whole.Obstruction
+✔ [217/227] Built SurfaceMain:c.o
+✔ [218/227] Built CM.Surface.OnlyCode
+✔ [219/227] Built surface
+✔ [220/227] Built CM.Whole.SharedSlice
+✔ [221/227] Built CM.Surface.NonMCFL
+✔ [222/227] Built CM.Surface
+✔ [223/227] Built CM.Whole.Sharing
+✔ [224/227] Built CM.Whole.DirectProof
+✔ [225/227] Built CM.Whole
+✔ [226/227] Built CM
+Build completed successfully.
+Indexed grammar tables | 243 block, 175 inline
+CommonMark 0.31.2 | 652/652 passed, 0 failed (exact HTML)
+Checked productions | 24000 block, 19124 inline | 0 AST disagreements with attribute grammar
+10 regressions and 6000 fence triples passed
+Extension checks | 51 passed
+Observers | 12372 PEG checks, 7 HTML cases, 13 label/reference checks passed
+Control | 64 block modes and corruptions, 25 inline steps, 5 replay rejections passed
+Deferred references | 652 exact HTML and AST matches, 84 definitions, 110 queries, 90 inverted tables rejected, 11 extra cases
+Syntax graph | 652 expanded and 652 shared roundtrips, 1304 malformed tapes and 652 wrong ASTs rejected
+Reference slice | 23 balanced, 1000 unbalanced, depth 128, 4 outside template
+Direct links | 3375 independent triples, 2 matches, depth 128
+Emphasis | 1001 units on each side, 500 strong and 1 emphasis actions
+Syntax CLI | 5 positive triples, 4 malformed destinations, 2 input-preservation checks
+Surface | 652 exact ASTs and HTML, 652 roundtrips, 1304 corruptions rejected
+Origins | direct and reference links distinguished, duplicate and changed values checked
+Positions | 8 exact, 652 spec, 1956 variants, 4000 generated passed
+Surface CLI | 652 exact HTML, 657 source and tag checks
+Machine | 19608 programs of length ≤ 5, 889 accepted, 16 longer checks
+Surface fences | 28 checks
+Axiom audit | 391 declarations passed
+✔ [46/100] Built CM.IGSearch:c.o
+✔ [58/100] Built CM.Fence:c.o
+✔ [59/100] Built CM.Multi:c.o
+✔ [60/100] Built CM.Notation:c.o
+✔ [62/100] Built CM.TypeOne:c.o
+✔ [63/100] Built CM.Pumping:c.o
+✔ [64/100] Built CM.CFG:c.o
+✔ [65/100] Built CM.Intersection:c.o
+✔ [66/100] Built CM.FenceGrammar:c.o
+✔ [68/100] Built CM.CFGIntersection:c.o
+✔ [70/100] Built CM.FenceInput:c.o
+✔ [71/100] Built CM.FenceView:c.o
+✔ [76/100] Built CM.Stable:c.o
+✔ [79/100] Built CM.FencePump:c.o
+✔ [81/100] Built CM.LowerBound:c.o
+✔ [84/100] Built CM.MultiView:c.o
+✔ [86/100] Built CM.Contextual:c.o
+✔ [91/100] Built CM.Nested:c.o
+✔ [94/100] Built CM.MultiIG:c.o
+✔ [96/100] Built CM.LiteralIG:c.o
+✔ [97/100] Built CM.NestedIG:c.o
+✔ [98/100] Built test.IndexedCheck
+✔ [99/100] Built test.IndexedCheck:c.o
+✔ [100/100] Built indexed_checks
+Build completed successfully.
+Unique inputs excluding spec.json {'blank': 231, 'heading': 568, 'setext': 605, 'lazy': 1331, 'tab': 484, 'block-fence': 2304, 'span': 576, 'reference': 132, 'raw': 264, 'deep': 24, 'nul': 1, 'mixed': 1195}
+NestedIG | 2160 comparisons of literal grammar with indexed tree query, 20 search boundaries
+MultiIG certificates | 800 accepted, 1200 out-of-language and 400 corrupt rejected
+SpanIG | 7 legal alternate splits rejected at replay, canonical splits accepted
+SpanIG | 10 wrong choices with identical projections rejected at replay
+PageIG | 96 forced row assignments checked against width inequalities
+PageIG | 8 legal alternate page splits rejected, canonical splits accepted
+PageIG vs CM.parse | 7715/7715 ASTs equal, 0 rejected, 0 different
+passed 7269 inline tests
+cm --jsonl | 652/652 exact HTML strings

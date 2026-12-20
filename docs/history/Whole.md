@@ -16,7 +16,7 @@ Lean 4.19.0 ・ CommonMark 0.31.2 ・ 2026年12月20日
 | 全文書の言語は IL である | 偽 | 偽 | Lean の帰着と文献 [2–5] |
 | 同じ参照を3回使う第2節の正則制限は IL である | 偽 | 真、CFG で生成可能 | 左は帰着と文献、右は Lean |
 
-中心定理は `CM/Whole.lean` の `CM.Whole.results` と `CM.Whole.both_not_indexed_of_triple` にある。主要定理の型を Lean で表示した結果は同梱の `results/whole-statements.txt` にある。以下で短縮した定理名は原則として `CM.Whole` の下にある。
+中心定理は `CM/Whole.lean` の `CM.Whole.results` と `CM.Whole.both_not_indexed_of_triple` にある。主要定理の型を Lean で表示した結果は同梱の `results/history/whole-statements.txt` にある。以下で短縮した定理名は原則として `CM.Whole` の下にある。
 
 ## 1. 対象とする言語
 
@@ -186,7 +186,7 @@ CLI の JSON 配列は有限アルファベットの列を表示する。`s:` �
 | 11組、各5巡 | 3,260 | 0.706418秒 | 0.743750秒 | +5.3% |
 | 21組、各7巡 | 4,564 | 0.963129秒 | 0.930956秒 | −3.3% |
 
-両計測の全試行は `results/whole-benchmark.txt` と `results/whole-benchmark-long.txt` に収録した。測定間のばらつきが大きく、速度の変化の方向は確定できない。通常の HTML 変換では新しい符号化や証明用の操作列を構築しない。`--shared-syntax` は各宛先についてキーのリストを探索するため、参照定義が多いと追加コストが生じる。
+両計測の全試行は `results/history/whole-benchmark.txt` と `results/history/whole-benchmark-long.txt` に収録した。測定間のばらつきが大きく、速度の変化の方向は確定できない。通常の HTML 変換では新しい符号化や証明用の操作列を構築しない。`--shared-syntax` は各宛先についてキーのリストを探索するため、参照定義が多いと追加コストが生じる。
 
 直前の実行ファイルを `$BASE` に指定すると、Linux で同じ試験を再現できる。下記の CPU 番号は実行環境に合わせて選ぶ。
 

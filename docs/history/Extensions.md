@@ -136,4 +136,4 @@ python3 scripts/bench_extensions.py --baseline ../cm-baseline/.lake/build/bin/cm
 | CPU 時間 | 0.778576 秒 | 0.343095 秒 | −55.9% |
 | 経過時間 | 0.785671 秒 | 0.344321 秒 | −56.2% |
 
-測定値はこの環境と入力集合に限られる。大きな単一文書や最悪時の計算量についての結論は導いていない。全試行は `results/extension-benchmark.txt` に保存した。
+測定値はこの環境と入力集合に限られる。大きな単一文書や最悪時の計算量についての結論は導いていない。全試行は `results/history/extension-benchmark.txt` に保存した。

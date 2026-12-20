@@ -1,0 +1,45 @@
+test/spec.json: OK
+Build completed successfully.
+✔ [348/349] Built CM
+Build completed successfully.
+Indexed grammar tables | 243 block, 175 inline
+CommonMark 0.31.2 | 652/652 passed, 0 failed (exact HTML)
+Checked productions | 24000 block, 19124 inline | 0 AST disagreements with attribute grammar
+10 regressions and 6000 fence triples passed
+Extension checks | 51 passed
+Observers | 12372 PEG checks, 7 HTML cases, 13 label/reference checks passed
+Control | 64 block modes and corruptions, 25 inline steps, 5 replay rejections passed
+Deferred references | 652 exact HTML and AST matches, 84 definitions, 110 queries, 90 inverted tables rejected, 11 extra cases
+Syntax graph | 652 expanded and 652 shared roundtrips, 1304 malformed tapes and 652 wrong ASTs rejected
+Reference slice | 23 balanced, 1000 unbalanced, depth 128, 4 outside template
+Direct links | 3375 independent triples, 2 matches, depth 128
+Emphasis | 1001 units on each side, 500 strong and 1 emphasis actions
+Syntax CLI | 5 positive triples, 4 malformed destinations, 2 input-preservation checks
+Surface | 652 exact ASTs and HTML, 652 roundtrips, 1304 corruptions rejected
+Origins | direct and reference links distinguished, duplicate and changed values checked
+CIG | 2801 operation sequences, 57 literal encodings, 7 negative cases
+CIG | 652 structural checks, 1304 malformed projections rejected, strictness witness verified
+Positions | 8 exact, 652 spec, 1956 variants, 4000 generated passed
+Surface CLI | 652 exact HTML, 657 source and tag checks
+Machine | 19608 programs of length ≤ 5, 889 accepted, 16 longer checks
+Surface fences | 28 checks
+Roles | 18 exact, 652 spec, 14818 scalars, 38 roles
+Sync IG | 171 paragraph tracks, 72 fence tracks
+Stage | 93 template, 7 outside, 652 spec inputs
+Sync | 652 exact direct trees, skeletons, stages and HTML, 6 extras
+Sync | role and marker mutations rejected, packet boundaries and synthetic overflow OK
+Choices | 256 width pairs, two grammar starts, 5 larger pairs, 6 corruptions
+Choice table | 652 spec, 1 duplicate, 17 keys per input
+Sync CLI | 652 exact HTML in both modes, 657 direct records, peak spec packet stream 5.50 symbols/scalar
+Axiom audit | 559 declarations passed
+Build completed successfully.
+Unique inputs excluding spec.json {'blank': 231, 'heading': 568, 'setext': 605, 'lazy': 1331, 'tab': 484, 'block-fence': 2304, 'span': 576, 'reference': 132, 'raw': 264, 'deep': 24, 'nul': 1, 'mixed': 1195}
+NestedIG | 2160 comparisons of literal grammar with indexed tree query, 20 search boundaries
+MultiIG certificates | 800 accepted, 1200 out-of-language and 400 corrupt rejected
+SpanIG | 7 legal alternate splits rejected at replay, canonical splits accepted
+SpanIG | 10 wrong choices with identical projections rejected at replay
+PageIG | 96 forced row assignments checked against width inequalities
+PageIG | 8 legal alternate page splits rejected, canonical splits accepted
+PageIG vs CM.parse | 7715/7715 ASTs equal, 0 rejected, 0 different
+passed 7269 inline tests
+cm --jsonl | 652/652 exact HTML strings

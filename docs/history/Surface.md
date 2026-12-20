@@ -209,15 +209,15 @@ python3 scripts/surface_differential.py /path/to/libcmark.so
 
 ## 7. 実行効率と証明の適用範囲
 
-通常の `cm` は変更前の `347b6c7` と実行ファイルがバイト単位で一致した。ブロック 243 規則とインライン 175 規則を表示する `--rules` の出力も同一である。比較結果と SHA-256 を `results/surface-identity.txt` に記録した。
+通常の `cm` は変更前の `347b6c7` と実行ファイルがバイト単位で一致した。ブロック 243 規則とインライン 175 規則を表示する `--rules` の出力も同一である。比較結果と SHA-256 を `results/history/surface-identity.txt` に記録した。
 
-公式 652 例を 3 巡する処理を各 1 回ウォームアップした後、実行順を交互にして 9 組計測した。起動と JSON 入出力を含む CPU 時間の中央値は、通常の `cm --jsonl` が 0.283 秒、分離後の `surface --html-jsonl` が 0.098 秒だった。全出力を毎回照合した。前者は導出証明書を検査し、後者は構文解析・解釈から HTML を直接生成する。処理内容が違うため、この差を分離そのものの高速化率とは解釈できない。注釈語の位置計算と直列化もこの計測には含まれない。全測定値は `results/surface-benchmark.txt` にある。
+公式 652 例を 3 巡する処理を各 1 回ウォームアップした後、実行順を交互にして 9 組計測した。起動と JSON 入出力を含む CPU 時間の中央値は、通常の `cm --jsonl` が 0.283 秒、分離後の `surface --html-jsonl` が 0.098 秒だった。全出力を毎回照合した。前者は導出証明書を検査し、後者は構文解析・解釈から HTML を直接生成する。処理内容が違うため、この差を分離そのものの高速化率とは解釈できない。注釈語の位置計算と直列化もこの計測には含まれない。全測定値は `results/history/surface-benchmark.txt` にある。
 
 ~~~sh
 python3 scripts/bench_extensions.py --baseline .lake/build/bin/cm --candidate .lake/build/bin/surface --surface
 ~~~
 
-主要定理の型は `results/surface-statements.txt`、実行記録は `results/clean-build.txt`、公理は `results/axioms.txt` にある。
+主要定理の型は `results/history/surface-statements.txt`、実行記録は `results/history/clean-build.txt`、公理は `results/axioms.txt` にある。
 
 形式化の基準は本リポジトリの `CM.Parses` である。全入力についての同値性はこの Lean 定義に対するもので、[CommonMark 0.31.2](https://spec.commonmark.org/0.31.2/) の自然言語仕様との照合には公式 652 例を用いた。情報を落とし、ここでの二つの有限状態観測ができなくなった別の符号化については、この結果だけで分類できない。
 

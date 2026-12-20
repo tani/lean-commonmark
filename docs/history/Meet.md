@@ -112,7 +112,7 @@ $$
 - `CM/Meet.lean` が入口。`CM/Meet/Collision.lean` と `Hull.lean` が全文書の必要十分条件を扱う。`Limit.lean` と `Strict.lean` が長さによる近似を扱う。
 - `CM/Meet/Ambiguity.lean` と `Stacks.lean` に反例、`Runs.lean`、`Binary.lean`、`Branches.lean` に二文字のコード本文の証明がある。
 - `sh scripts/check.sh` で公式例652件の HTML が完全一致した。全例で木を直接復号できた。役割を変更した652件、二文字の本文524件とその末尾を変更した524件も検査した。公式例の通過は自然言語で書かれた仕様との全入力での同値性を意味しない。
-- `results/meet-statements.txt` に定理の型、`results/meet-check.txt` に検査結果、`results/axioms.txt` に636宣言の依存公理を収録した。許した公理は `propext`、`Classical.choice`、`Quot.sound` のみである。
-- `results/meet-identity.txt` に実行ファイルの比較を記録した。`cm`、`surface`、`cmsync`、`spec`、`indexed_checks` は変更前とバイト単位で一致した。
+- `results/history/meet-statements.txt` に定理の型、`results/history/meet-check.txt` に検査結果、`results/axioms.txt` に636宣言の依存公理を収録した。許した公理は `propext`、`Classical.choice`、`Quot.sound` のみである。
+- `results/history/meet-identity.txt` に実行ファイルの比較を記録した。`cm`、`surface`、`cmsync`、`spec`、`indexed_checks` は変更前とバイト単位で一致した。
 
 SPDX-License-Identifier: GPL-3.0-or-later
