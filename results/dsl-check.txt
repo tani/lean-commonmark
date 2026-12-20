@@ -1,7 +1,9 @@
 test/spec.json: OK
+DSL native | 7 generated control/entry functions, 4 clients evaluate grammar, no legacy CM calls
+DSL variant | changing only the ATX terminal from # to @ changes both parses as expected
 Indexed grammar tables | 243 block, 175 inline
-CommonMark 0.31.2 | 652/652 passed, 0 failed (exact HTML)
-Checked productions | 24000 block, 19124 inline | 0 AST disagreements with attribute grammar
+CommonMark 0.31.2 DSL | 652/652 passed, 0 failed (exact HTML)
+Checked productions | 24000 block, 19124 inline | 0 AST disagreements with indexed or attribute grammar
 10 regressions and 6000 fence triples passed
 Extension checks | 51 passed
 Observers | 12372 PEG checks, 7 HTML cases, 13 label/reference checks passed
@@ -32,7 +34,7 @@ Meet | 524 binary literals and same-length corruptions, 4 domain exclusions
 Transducer | 652/652 AST, HTML, independent syntax decode and outline
 Literal | 510 binary bodies, 1530 malformed traces, 5 long alternating bodies, 6 exclusions
 DSL | 7 external symbols, 4 malformed nodes, open binder and ill-typed production rejected
-DSL | 1517 symbols, 400 rebuilt rules, export reproducible
+DSL | 1517 symbols, 238 reachable generated definitions including 20 recursive equations, export reproducible
 Sync CLI | 652 exact HTML in both modes, 657 direct records, peak spec packet stream 5.50 symbols/scalar
 Axiom audit | 686 declarations passed
 Unique inputs excluding spec.json {'blank': 231, 'heading': 568, 'setext': 605, 'lazy': 1331, 'tab': 484, 'block-fence': 2304, 'span': 576, 'reference': 132, 'raw': 264, 'deep': 24, 'nul': 1, 'mixed': 1195}
@@ -43,5 +45,6 @@ SpanIG | 10 wrong choices with identical projections rejected at replay
 PageIG | 96 forced row assignments checked against width inequalities
 PageIG | 8 legal alternate page splits rejected, canonical splits accepted
 PageIG vs CM.parse | 7715/7715 ASTs equal, 0 rejected, 0 different
+DSL vs reference | 7715/7715 unresolved and resolved trees equal
 passed 7269 inline tests
 cm --jsonl | 652/652 exact HTML strings

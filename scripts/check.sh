@@ -12,6 +12,8 @@ export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 lake build CM.SpanProof
 lake build CM.Transducer.DSL.Export
 lake build
+python3 scripts/check_native.py
+python3 scripts/check_variant.py
 .lake/build/bin/spec
 lake env lean --run test/Regression.lean
 lake env lean --run test/ExtChecks.lean

@@ -66,7 +66,18 @@ partial def collect (env : Environment) (n : Name) : StateT Out IO Unit := do
   let line ← match ci with
     | .defnInfo d =>
       for k in d.type.getUsedConstants ++ d.value.getUsedConstants do collect env k
-      IO.ofExcept (encode d)
+      let base ← IO.ofExcept (encode d)
+      -- Keep Lean's executable recursive equation next to the total
+      -- kernel term. Only its own name may form a back edge.
+      if !(`CM).isPrefixOf n && !(`_private.CM).isPrefixOf n then pure base
+      else
+        match env.find? (n ++ `_unsafe_rec) with
+        | some (.defnInfo loop) =>
+          for k in loop.type.getUsedConstants ++ loop.value.getUsedConstants do
+            if k != loop.name then collect env k
+          let extra ← IO.ofExcept (encode loop)
+          pure (.arr ((← IO.ofExcept base.getArr?).push extra))
+        | _ => pure base
     | _ => pure (Json.arr #[Json.str "atom",label n])
   modify fun s => {s with lines := s.lines.push line.compress}
 

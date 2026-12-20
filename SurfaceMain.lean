@@ -1,8 +1,8 @@
+import CM.Transducer.CommonMark
 import CM.Surface.Annotation
 import Lean.Data.Json
 
-/-! Human and machine views of source syntax. The existing cm executable
-continues to use the indexed derivation checker and attribute replay. -/
+/-! Syntax and HTML both start with the executable DSL. -/
 open CM.Surface Lean
 
 private def hex4 (xs : List Char) : Option Nat := do
@@ -36,16 +36,20 @@ private def angle (t : Tag) : String :=
   let (b,k) := t.elim (fun b => (b,Kind.definition)) id
   "<" ++ (if b then "" else "/") ++ name k ++ ">"
 
+private def annotated (s : String) : Word :=
+  let d := CM.Transducer.execute s
+  encode s.toList d (positions s d)
+
 private def wire (s : String) : Json :=
-  Json.arr ((annotate s.toList).toArray.map fun
+  Json.arr ((annotated s).toArray.map fun
     | .inl c => .str (String.singleton c)
     | .inr t => .str (angle t))
 
 private def pretty (s : String) : String :=
-  (annotate s.toList).foldl (fun buf t =>
+  (annotated s).foldl (fun buf t =>
     t.elim (fun c => buf.push c) (fun k => buf ++ angle k)) ""
 
-private def render (s : String) := CM.Html.render (interpret (parse s))
+private def render (s : String) := CM.Html.render (interpret (CM.Transducer.execute s))
 
 private def readAll (input : IO.FS.Stream) : IO String := do
   let mut s := ""
@@ -68,7 +72,7 @@ def main (args : List String) : IO UInt32 := do
       IO.println out.compress
   | [] => IO.println (wire (← readAll input)).compress
   | ["--pretty"] => IO.print (pretty (← readAll input))
-  | ["--tree"] => IO.println (repr (parse (← readAll input)))
+  | ["--tree"] => IO.println (repr (CM.Transducer.execute (← readAll input)))
   | ["--html"] => IO.print (render (← readAll input))
   | _ =>
     IO.eprintln "usage: surface [--tree | --pretty | --html | --jsonl | --html-jsonl] < input.md"

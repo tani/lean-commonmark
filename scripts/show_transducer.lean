@@ -1,4 +1,4 @@
-import CM.Transducer.CommonMark
+import CM.Transducer.Verification
 
 /-! Show the checked graph, never the front end used to export it. -/
 open CM.Transducer

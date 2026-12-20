@@ -1,9 +1,8 @@
 import CM.Transducer.DSL.Loader
 import CM.Surface.Syntax
 
-/-! Load a closed grammar, then check the equivalence of the entry point
-and the three control rules separately by kernel conversion. The exporter
-is not imported by this module. -/
+/-! Executable grammar. Loading and execution do not require the exporter
+or an equivalence theorem about another parser. -/
 open Lean CM.Transducer.DSL
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
@@ -11,21 +10,14 @@ run_cmd do
   let text := include_str "CommonMark.td"
   Elab.Command.liftCoreM do
     let scope ← load `CM.Transducer.Generated text
+    -- Only the signatures are shared with the existing data model.
     for src in [``CM.normalize,``CM.Whole.References.extract,``CM.Surface.presence,``CM.Surface.tree] do
-      let ci ← getConstInfo src
-      let exportName := `CM.Transducer.Entry ++ src
-      addDecl (.defnDecl {
-        name := exportName,levelParams := [],type := ci.type,
-        value := mkConst (`CM.Transducer.Generated ++ src),hints := .abbrev,safety := .safe})
-      certify (exportName ++ `correct) exportName src
-    for (thm,src) in [
-        (`CM.Transducer.dispatch_eq,``CM.Whole.References.dispatch),
-        (`CM.Transducer.step_eq,``CM.Whole.Deferred.step),
-        (`CM.Transducer.resolve_eq,``CM.Surface.Pending.resolve),
-        (`CM.Transducer.compiled_eq,``CM.Surface.parse)] do
       let target := `CM.Transducer.Generated ++ src
       unless scope.symbols.find? src == some target do throwError "missing production {src}"
-      certify thm target src
+      let ci ← getConstInfo src
+      addAndCompile (.defnDecl {
+        name := `CM.Transducer.Entry ++ src,levelParams := [],type := ci.type,
+        value := mkConst target,hints := .abbrev,safety := .safe})
 
 namespace CM.Transducer
 open Whole
@@ -45,7 +37,7 @@ inductive Flow : Type → Type → Type 1 where
   | tree : Flow (Deferred.Presence × Block) Surface.Tree
   | document : Flow (References.Tape × List Surface.Tree) Surface.Document
 
-noncomputable def Flow.denote : Flow A B → A → B
+def Flow.denote : Flow A B → A → B
   | .first => Prod.fst
   | .second => Prod.snd
   | .seq f g => fun x => g.denote (f.denote x)
@@ -66,33 +58,9 @@ def forest : Flow (List Block × References.Tape) (List Surface.Tree) :=
 def grammar : Flow String Surface.Document :=
   .normalize ⟶ᵀ .blocks ⟶ᵀ .both .second forest ⟶ᵀ .document
 
-theorem grammar_eq : grammar.denote = Surface.parse := by
-  funext s
-  simp only [grammar, forest, Flow.denote, Entry.CM.normalize.correct,
-    Entry.CM.Whole.References.extract.correct, Entry.CM.Surface.presence.correct,
-    Entry.CM.Surface.tree.correct]
-  unfold Surface.parse
-  cases References.extract (normalize s)
-  rfl
-
-theorem grammar_compiled : grammar.denote = Generated.CM.Surface.parse :=
-  grammar_eq.trans compiled_eq.symm
-
-/- Compile the four closed entry rules by their individually verified
-native implementations. Neither the document program nor its denotation
-is rewritten to the existing parser. -/
-attribute [csimp] Entry.CM.normalize.correct Entry.CM.Whole.References.extract.correct
-  Entry.CM.Surface.presence.correct Entry.CM.Surface.tree.correct
-
-def execute (s : String) : Surface.Document :=
-  let (bs,ds) := Entry.CM.Whole.References.extract (Entry.CM.normalize s)
-  let m := Entry.CM.Surface.presence ds
-  ⟨ds,bs.map (Entry.CM.Surface.tree m)⟩
+def execute (s : String) : Surface.Document := grammar.denote s
 
 theorem native_eq (s : String) : execute s = grammar.denote s := by
-  simp only [execute, grammar, forest, Flow.denote]
-
-theorem execute_eq (s : String) : execute s = Surface.parse s := by
-  rw [native_eq,grammar_eq]
+  rfl
 
 end CM.Transducer

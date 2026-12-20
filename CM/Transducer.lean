@@ -1,5 +1,5 @@
 import CM.Transducer.Literal
-import CM.Transducer.CommonMark
+import CM.Transducer.Verification
 
 /-!
 # CommonMark as a total attributed transduction

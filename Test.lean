@@ -1,3 +1,5 @@
+import CM.Transducer.CommonMark
+import CM.Surface.Interpret
 import CM.PageIG
 import CM.Parser
 import Lean.Data.Json
@@ -29,20 +31,21 @@ def main (args : List String) : IO UInt32 := do
     let t ← IO.ofExcept (readExample j)
     i := i + 1
     if t.example != i then throw (IO.userError s!"Expected example {i}")
-    let some (doc,b,inl) := CM.PageIG.analyze t.markdown
-      | IO.println s!"#{i} {t.sectionName} rejected {repr t.markdown}"
-        failures := failures + 1
-        continue
-    bn := bn + b
-    ins := ins + inl
+    let doc := CM.Surface.interpret (CM.Transducer.execute t.markdown)
     let actual := CM.Html.render doc
-    -- Separate regression comparison. Never used to produce the HTML.
-    if doc != CM.parse t.markdown then
-      IO.println s!"#{i} {t.sectionName} AST disagreement"
-      diff := diff + 1
     if actual != t.html then
       IO.println s!"#{i} {t.sectionName}\n  source  {repr t.markdown}\n  expect  {repr t.html}\n  actual  {repr actual}"
       failures := failures + 1
-  IO.println s!"CommonMark 0.31.2 | {i - failures}/{i} passed, {failures} failed (exact HTML)"
-  IO.println s!"Checked productions | {bn} block, {ins} inline | {diff} AST disagreements with attribute grammar"
+    let some (indexed,b,inl) := CM.PageIG.analyze t.markdown
+      | IO.println s!"#{i} {t.sectionName} rejected {repr t.markdown}"
+        diff := diff + 1
+        continue
+    bn := bn + b
+    ins := ins + inl
+    -- Separate regression comparison. Never used to produce the HTML.
+    if doc != CM.parse t.markdown || doc != indexed then
+      IO.println s!"#{i} {t.sectionName} AST disagreement"
+      diff := diff + 1
+  IO.println s!"CommonMark 0.31.2 DSL | {i - failures}/{i} passed, {failures} failed (exact HTML)"
+  IO.println s!"Checked productions | {bn} block, {ins} inline | {diff} AST disagreements with indexed or attribute grammar"
   return if failures == 0 && diff == 0 then 0 else 1

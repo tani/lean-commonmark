@@ -1,3 +1,5 @@
+import CM.Transducer.CommonMark
+import CM.Surface.Interpret
 import CM.Trace
 import CM.PageIG
 import CM.Whole.Pool
@@ -37,10 +39,8 @@ private def scalarEscapes : List Char → String → String
     else scalarEscapes ('\\' :: 'u' :: e :: f :: g :: h :: cs) (s ++ "\\u" ++ String.mk [a,b,c,d])
   | c :: cs, s => scalarEscapes cs (s.push c)
 
-private def checked (src : String) : IO CM.Document := do
-  let some doc := CM.PageIG.parse src
-      | throw (IO.userError "indexed derivation or attribute replay failed")
-  return doc
+private def parseDocument (src : String) : CM.Document :=
+  CM.Surface.interpret (CM.Transducer.execute src)
 
 /-- A JSON array of tagged letters. Source characters, AST characters
 and structural tags are disjoint even for control characters. -/
@@ -58,7 +58,7 @@ def main (args : List String) : IO UInt32 := do
       if line.isEmpty then break
       let .ok src := (Json.parse (scalarEscapes line.toList "")).bind Json.getStr?
         | IO.eprintln "Expected JSON strings, one per line"; return 2
-      IO.println (Json.str (CM.Html.render (← checked src))).compress
+      IO.println (Json.str (CM.Html.render (parseDocument src))).compress
   | ["--attr-trace"] => IO.println (CM.Trace.explain (← readSource stdin))
   | ["--attr-rules"] => IO.println CM.Trace.inventory
   | ["--rules"] =>
@@ -77,10 +77,15 @@ def main (args : List String) : IO UInt32 := do
     IO.println (repr doc)
   | ["--syntax"] | ["--shared-syntax"] =>
     let src ← readSource stdin
-    let w := if args == ["--shared-syntax"] then CM.Whole.Sharing.renderTape src
-             else CM.Whole.encode src.toList (CM.parse src)
+    let d := CM.Transducer.execute src
+    let env := CM.Whole.References.collect {} d.definitions
+    let doc := d.trees.map (CM.Surface.evalTree env)
+    let tree := if args == ["--shared-syntax"] then
+        CM.Whole.Sharing.forest (CM.Whole.Sharing.pack env) doc
+      else doc
+    let w := CM.Whole.encode src.toList tree
     IO.println (Json.arr (w.toArray.map letter)).compress
-  | ["--ast"] => IO.println (repr (← checked (← readSource stdin)))
-  | [] => IO.print (CM.Html.render (← checked (← readSource stdin)))
+  | ["--ast"] => IO.println (repr (parseDocument (← readSource stdin)))
+  | [] => IO.print (CM.Html.render (parseDocument (← readSource stdin)))
   | _ => IO.eprintln "usage: cm [--ast | --syntax | --shared-syntax | --trace | --rules | --jsonl | --attr-trace | --attr-rules] < input.md"; return 2
   return 0

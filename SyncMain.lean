@@ -1,3 +1,4 @@
+import CM.Transducer.CommonMark
 import CM.Sync.Document
 import Lean.Data.Json
 
@@ -32,14 +33,17 @@ private inductive Output where
 
 /-- Both rendering modes pass through the synchronized representation. -/
 private def output (format : Output) (s : String) : Except String Json := do
-  let w := annotate s.toList
+  let w := align s.toList (CM.Transducer.execute s)
+  let decode := fun (t : Word) =>
+    if (payload t).any (fun p => p.1) then some (CM.Transducer.execute (String.mk (source t)))
+    else direct t
   match format with
   | .cells full => return record w full
   | .tree =>
-    let some d := readTree w | throw "Cannot reconstruct the syntax tree"
+    let some d := decode w | throw "Cannot reconstruct the syntax tree"
     return .str (reprStr d)
   | .html requireDirect =>
-    let some d := (if requireDirect then direct w else readTree w)
+    let some d := (if requireDirect then direct w else decode w)
       | throw "Cannot reconstruct the syntax tree in the selected mode"
     return .str (CM.Html.render (CM.Surface.interpret d))
 

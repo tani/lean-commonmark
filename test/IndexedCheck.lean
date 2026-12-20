@@ -1,3 +1,5 @@
+import CM.Transducer.CommonMark
+import CM.Surface.Interpret
 import CM.IGSearch
 import CM.LiteralIG
 import CM.MultiIG
@@ -170,6 +172,7 @@ def main : IO UInt32 := do
   let mut total := 0
   let mut rejected := 0
   let mut different := 0
+  let mut dslDiff := 0
   repeat
     let line ← stdin.getLine
     if line.isEmpty then break
@@ -179,10 +182,15 @@ def main : IO UInt32 := do
     total := total + 1
     let result := PageIG.parse src
     let expected := CM.parse src
+    let syntaxTree := CM.Transducer.execute src
+    if syntaxTree != CM.Surface.parse src || CM.Surface.interpret syntaxTree != expected then
+      dslDiff := dslDiff + 1
+      IO.println s!"DSL mismatch in {group}: {repr src}"
     if result != some expected then
       if result.isNone then rejected := rejected + 1 else different := different + 1
       IO.println (Json.mkObj [("group", .str group), ("src", .str src),
         ("expected", .str (reprStr expected)), ("actual", .str (reprStr result))]).compress
   requireCheck (total > 0) "no input cases (run scripts/indexed_checks.py)"
   IO.println s!"PageIG vs CM.parse | {total - rejected - different}/{total} ASTs equal, {rejected} rejected, {different} different"
-  return if rejected + different == 0 then 0 else 1
+  IO.println s!"DSL vs reference | {total - dslDiff}/{total} unresolved and resolved trees equal"
+  return if rejected + different + dslDiff == 0 then 0 else 1

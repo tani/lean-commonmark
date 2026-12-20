@@ -34,6 +34,7 @@ partial def auditRule (env : Environment) (n : Name) : StateT NameSet IO Unit :=
   if (← get).contains n then return
   modify (·.insert n)
   let some ci := env.find? n | throw (IO.userError s!"unknown {n}")
+  if isCasesOnRecursor env n then return
   match ci with
   | .defnInfo d =>
     let some i := env.getModuleIdxFor? n | throw (IO.userError s!"local {n}")
@@ -48,12 +49,18 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
 run_cmd do
   let env ← getEnv
-  let (_,deps) ← (auditRule env ``CM.Transducer.Generated.CM.Surface.parse).run {}
+  let nsGen := `CM.Transducer.Generated
+  let loops := env.constants.toList.filterMap fun (n,_) =>
+    if nsGen.isPrefixOf n && n == n.getPrefix ++ `_unsafe_rec then some n else none
+  unless loops.length == 20 do throwError "unexpected loop count {loops.length}"
+  let (_,deps) ← (do
+    auditRule env ``CM.Transducer.Generated.CM.Surface.parse
+    for n in loops do auditRule env n).run {}
   for n in [``CM.Whole.References.dispatch,``CM.Whole.Deferred.step,``CM.Surface.Pending.resolve] do
     unless deps.contains (`CM.Transducer.Generated ++ n) do throwError "missing {n}"
   let (_,s) ← (Export.collect env ``CM.Surface.parse).run {}
   let text ← IO.FS.readFile "CM/Transducer/CommonMark.td"
   unless text == String.intercalate "\n" s.lines.toList ++ "\n" do
     throwError "stale .td file: regenerate with lake env lean scripts/export_transducer.lean"
-  let generated := deps.toList.filter ((`CM.Transducer.Generated).isPrefixOf ·)
-  logInfo m!"DSL | {s.lines.size} symbols, {generated.length} rebuilt rules, export reproducible"
+  let generated := deps.toList.filter (nsGen.isPrefixOf ·)
+  logInfo m!"DSL | {s.lines.size} symbols, {generated.length} reachable generated definitions including {loops.length} recursive equations, export reproducible"

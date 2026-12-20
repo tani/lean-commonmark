@@ -21,7 +21,7 @@ python3 scripts/spec_details.py > my-results.jsonl
 cmp my-results.jsonl results/spec-details.jsonl
 ```
 
-`Test.lean` は全652件の連番と出力を検査する。比較用に前版の `CM.parse` も走らせるが、その結果は HTML の作成には使わない。`spec_details.py` は番号や期待値を渡さず、Markdown のみを `cm --jsonl` に送る。
+`Test.lean` は全652件の連番と出力を検査する。HTML の生成には文書規則 `CM.Transducer.grammar` を使う。比較用に `CM.parse` と `PageIG.analyze` の木をそれぞれ照合する。`spec_details.py` は番号や期待値を渡さず、Markdown のみを `cm --jsonl` に送る。
 
 ## コマンドライン
 
@@ -32,7 +32,7 @@ printf '[x]: p(())\n\n[x] [x]' | .lake/build/bin/surface --pretty
 printf '%s' '*a*' | .lake/build/bin/surface
 ```
 
-以下は既存の `cm` の使用例である。
+`cm` の通常出力、`--jsonl`、`--ast`、`--syntax`、`--shared-syntax` はいずれも DSL で解析する。`--trace` と `--rules` は従来の IG、`--attr-trace` と `--attr-rules` は属性文法の研究用コマンドとして残してある。
 
 ```sh
 printf '%s\n' '+ + ~~~' '    x' '    y' | .lake/build/bin/cm --ast
@@ -75,7 +75,7 @@ def sampleWord := "+ + ~~~\n    x\n    y\n"
 #check PageIG.certified
 ```
 
-このコードは [Examples.lean](../test/Examples.lean) で実行できる。探索と認識の例は順に `true`、`false`、`true`、`false` となる。汎用探索は規則数を上限にした深さ優先探索で、失敗はその上限内での結論である。公式試験には文字列を手掛かりに候補を選ぶ専用の探索と、同じ IG 証明書検査器を使う。
+このコードは [Examples.lean](../test/Examples.lean) で実行できる。探索と認識の例は順に `true`、`false`、`true`、`false` となる。汎用探索は規則数を上限にした深さ優先探索で、失敗はその上限内での結論である。公式試験の IG 比較では専用の探索と同じ IG 証明書検査器を使う。
 
 ## ソースの案内
 
