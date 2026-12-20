@@ -1,0 +1,7 @@
+Linux x86_64. Lean 4.19.0. Built executables at 16ee471 compared with the meet proof revision.
+cm byte-identical SHA256 30396b42b825a8001194f008ce39960b389902bab469598301e89724489406ca
+surface byte-identical SHA256 86b41b7e202f6594083672f68563e0d58790a7b1fc4098c1238ae176a70c72f6
+cmsync byte-identical SHA256 c56f2d94dd213f40d9849fb650b0de021c0f87354dd6829cb7e345f974e484e2
+spec byte-identical SHA256 56f3c22588c24f09ae9db66972084f493a96374e333161d042a4b78351665cb0
+indexed_checks byte-identical SHA256 afe4441bba63e0414fb95df61af77e985f4f9b1104d78b58777775a349f91e67
+cm --rules matches results/choices-identity.txt SHA256 44a8de859d2d1dbe2d902e1cfee35bfd22495db696c02f502f79c7fa136783c1

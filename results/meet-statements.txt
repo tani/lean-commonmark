@@ -1,0 +1,72 @@
+CM.Meet.raw_indexed : Indexed fun xs => ∃ w, language w ∧ source w = xs
+CM.Sync.classification : ¬Indexed language ∧ ¬Whole.Lower.MCFL language
+CM.Meet.grammars :
+  ∃ G,
+    (∀ (w : Word), language w ↔ ∀ (n : Nat), (G n).Generates w) ∧
+      ∀ (ns : List Nat), ∃ w, (∀ (n : Nat), n ∈ ns → (G n).Generates w) ∧ ¬language w
+CM.Meet.countable :
+  (∀ (n : Nat), Indexed (firstFactor n)) ∧
+    (∀ (w : Word), language w ↔ ∀ (n : Nat), firstFactor n w) ∧
+      ∀ (ns : List Nat), ∃ w, (∀ (n : Nat), n ∈ ns → firstFactor n w) ∧ ¬language w
+CM.Meet.criterion :
+  FiniteMeet language ↔
+    ∃ b,
+      ∀ (v w : Word),
+        Collision v w →
+          ∃ g,
+            size g ≤ b ∧
+              (∀ (xs : Chars), List.length xs ≤ List.length w → Grammar.Generates g (annotate xs)) ∧
+                ¬(Grammar.Generates g v ∧ Grammar.Generates g w)
+CM.Meet.pointwise {v w : Word} (h : Collision v w) : ∃ b, Split b v w
+CM.Meet.finite_sample_iff {A : Type} {L : Lang A} (d : PEG.Finite.Domain A) :
+  FiniteMeet L ↔
+    ∃ b,
+      ∀ (n : Nat),
+        ∃ ps,
+          (∀ (p : Lang A), p ∈ ps → ∃ g, size g ≤ b ∧ Grammar.Generates g = p) ∧
+            ∀ (w : List A), w.length ≤ n → (L w ↔ ∀ (p : Lang A), p ∈ ps → p w)
+CM.Meet.bounded_iff {A : Type} {L : Lang A} (d : PEG.Finite.Domain A) :
+  FiniteMeet L ↔ ∃ b, ∀ (w : List A), ¬L w → Separates L b w
+CM.Meet.obstruction_iff {A : Type} {L : Lang A} (d : PEG.Finite.Domain A) :
+  ¬FiniteMeet L ↔
+    ∀ (b : Nat),
+      ∃ w, ¬L w ∧ ∀ (g : Machine A), size g ≤ b → (∀ (u : List A), L u → Grammar.Generates g u) → Grammar.Generates g w
+CM.Meet.exponential (xs : Chars) (h : ¬Good xs) :
+  ∃ ws,
+    ws.Nodup ∧
+      ws.length = 2 ^ List.length xs ∧
+        ∀ (w : Word),
+          w ∈ ws → source w = xs ∧ Refined.accepts w ∧ Sync.payload w = Sync.payload (annotate xs) ∧ ¬language w
+CM.Meet.exact_fiber (xs : Chars) : (∀ (w : Word), source w = xs → Refined.accepts w → language w) ↔ Good xs
+CM.Meet.Stacks.not_tracks_on_pairs (p : Probe Letter Bool) (checks : List (Trace.Track Letter)) :
+  ¬∀ (w : Word), twoRuns w → (language w ↔ Trace.valid p checks w = true)
+CM.Meet.Stacks.not_tracks (p : Probe Letter Bool) (checks : List (Trace.Track Letter)) :
+  ¬∀ (w : Word), language w ↔ Trace.valid p checks w = true
+CM.Meet.factors (n : Nat) : Indexed (firstFactor n) ∧ Indexed Refined.left ∧ Indexed Refined.right
+CM.Meet.classification (n : Nat) : FiniteMeet (stage n) ∧ ¬Indexed (stage n) ∧ ¬Whole.Lower.MCFL (stage n)
+CM.Meet.exact {n : Nat} {w : Word} (h : List.length w ≤ n) : stage n w ↔ language w
+CM.Meet.limit (w : Word) : language w ↔ Refined.left w ∧ Refined.right w ∧ ∀ (n : Nat), firstFactor n w
+CM.Meet.strict (n : Nat) : ∃ w, List.length w = n + 1 ∧ stage n w ∧ ¬stage (n + 1) w
+CM.Meet.growth (b : Nat) :
+  ∃ n,
+    ∀ (m : Nat),
+      n ≤ m →
+        ∀ (ps : List (Machine Letter)),
+          (∀ (w : Word), stage m w ↔ ∀ (g : Machine Letter), g ∈ ps → Grammar.Generates g w) → ∃ g, g ∈ ps ∧ b < size g
+CM.Meet.hull_classification (b : Nat) : FiniteMeet (hull b) ∧ ¬Indexed (hull b) ∧ ¬Whole.Lower.MCFL (hull b)
+CM.Meet.optimal {P : Lang Letter} (finite : FiniteMeet P) (yes : ∀ (xs : Chars), P (annotate xs)) :
+  ∃ b, ∀ (w : Word), hull b w → P w
+CM.Meet.hull_limit (w : Word) : language w ↔ ∀ (b : Nat), hull b w
+CM.Meet.unique_iff : FiniteMeet language ↔ ∃ b, ∀ (v w : Word), hull b v → hull b w → source v = source w → v = w
+CM.Meet.stabilizes_iff : FiniteMeet language ↔ ∃ b, ∀ (c : Nat), b ≤ c → hull b = hull c
+CM.Meet.Binary.equalizer_iff (w : Word) :
+  Binary.domain w ∧ language w ↔
+    Binary.format.run w = true ∧ List.flatMap Binary.inputBits w = List.flatMap Binary.packetBits w
+CM.Meet.Binary.necessary (h : FiniteMeet language) :
+  FiniteMeet fun w => Binary.format.run w = true ∧ List.flatMap Binary.inputBits w = List.flatMap Binary.packetBits w
+CM.Meet.Runs.equalizer {A : Type} (u v : A → Chars) (d : PEG.Finite.Domain A) (pattern : Chars) :
+  FiniteMeet fun w => Runs.bounded pattern (List.flatMap u w) ∧ List.flatMap u w = List.flatMap v w
+CM.Meet.Binary.bounded_meet (pattern : Chars) :
+  FiniteMeet fun w => Binary.domain w ∧ Runs.bounded pattern (List.flatMap Binary.inputBits w) ∧ language w
+CM.Meet.binary_exact (pattern : Chars) :
+  ∃ b, ∀ (w : List Letter), (Binary.guard pattern).run w = true → (hull b w ↔ language w)
