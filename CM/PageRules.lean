@@ -1,4 +1,4 @@
-import CM.Indexed
+import CM.Ext.Runtime
 import CM.Block
 
 /-!
@@ -21,7 +21,7 @@ namespace CM.PageIG
 inductive Tok where
   | ws | tab | lf | gt | lt | star | plus | dash | low | dot | paren
   | digit | hash | eq | lb | back | wave | plain
-  deriving DecidableEq, Repr
+  deriving DecidableEq, Repr, Hashable
 
 def tok : Char → Tok
   | ' ' => .ws | '\t' => .tab | '\n' => .lf | '>' => .gt | '<' => .lt
@@ -40,7 +40,7 @@ def tape (src : BlockGrammar.Source) : List Tok :=
 inductive K where
   | quote | item | blank | text | defn | setext (dash : Bool)
   | atx | thematic (ch : Tok) | indented | html | fence (ch : Tok)
-  deriving DecidableEq, Repr, Inhabited
+  deriving DecidableEq, Repr, Inhabited, Hashable
 
 def kinds : List K :=
   [.quote,.item,.blank,.text,.defn,.setext true,.setext false,.atx,
@@ -48,7 +48,7 @@ def kinds : List K :=
 
 inductive Flag where
   | root | quote | item | base | mark
-  deriving DecidableEq, Repr
+  deriving DecidableEq, Repr, Hashable
 
 inductive N where
   | root | seq | block (k : K) | scope | marker | pad | text | tail
@@ -56,7 +56,7 @@ inductive N where
   | seed (c : Tok) | grow (c : Tok) (i : Nat) | add (c : Tok) (i : Nat)
   | info (c : Tok) | rows (c : Tok) | short (c : Tok) | long (c : Tok)
   | other (c : Tok) | afterGap (c : Tok) | deep
-  deriving DecidableEq, Repr
+  deriving DecidableEq, Repr, Hashable
 
 abbrev R := IG.Rule N Flag Tok
 abbrev Sym := N ⊕ Tok

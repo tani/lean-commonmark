@@ -142,7 +142,8 @@ private theorem capture_progress {p : PEG} {xs v ys}
 theorem rawHtml_progress {xs ys : Chars} {v : String}
     (h : rawHtml xs = some (v,ys)) : ys <:+ xs ∧ ys.length < xs.length := by
   obtain ⟨r, hr, hit⟩ := chosenRule h
-  simp only [Lex.htmlRules, List.mem_cons, List.not_mem_nil, or_false] at hr
+  simp only [Lex.htmlRules, Lex.htmlAlternatives, IG.LexArm.rules, List.map_cons, List.map_nil,
+    List.mem_cons, List.not_mem_nil, or_false] at hr
   rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;>
     exact capture_progress hit (by decide)
 

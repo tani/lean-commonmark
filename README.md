@@ -9,6 +9,18 @@
 - どちらの木クエリでも、正則制限を外した逆像について非 MCFL 性を証明した。全 Markdown 文字列の適格性は自明である。
 - 全文書には2個の有限 IG と選択規則・属性評価を組み合わせる。ブロック、インラインともに規則列を検査し、失敗時はエラーを返す。純粋な IG 単独で全文書の標準解釈を定めたという主張はしない。
 
+## 型付き拡張の保守性
+
+[拡張の研究ノート](CommonMark-Extensions.md) に、各機構の仮定、消去法、実際の CommonMark 規則との対応と未解決部分を整理した。
+
+[Program](CM/Extensions.lean) の任意の項に対して、全入力で同じ語を生成する単一の有限 Aho 型 IG が存在する。逆に元の IG はそのまま埋め込める。中心定理は `CM.IG.Program.conservative` と `CM.IG.Program.expressivity` である。
+
+- 規則単位で有限の継承・合成属性、スタック接頭辞の置換、スタック全体の正則検査、残り入力の先読み、両者の同時検査を使える。
+- [Probe](CM/Ext/Probe.lean) は実行関数と有限状態での実現可能性の証明を対にする。現行の字句 PEG 全体について貪欲な反復と順序付き選択を含め、[一致終了位置](CM/Ext/Boundary.lean) まで検査できる。
+- [CommonMark への適用](CM/Ext/CommonMark.lean) では、HTML の6候補、ラベル、裸のリンク先、字下げ、強調の局所条件などを扱う。全文書の候補探索・属性再生には、DSL への変換をまだ証明していない部分がある。
+
+実行時はブロック243規則とインライン175規則を保ち、[索引付き検査器](CM/Ext/Runtime.lean) を使う。従来の判定との同値性を任意の証明書について証明した。公式例を3巡する CPU 時間の中央値はこの環境で0.779秒から0.343秒になった。[9組の全測定値](results/extension-benchmark.txt) を掲載する。
+
 ## 再現
 
 Lean と付属の Lake 以外の Lean パッケージは不要。フル検査は Python 3 と SHA-256 コマンドも使う。比較用の C、JS 実装は公式試験に不要。
@@ -19,7 +31,7 @@ lake exe spec
 sh scripts/check.sh
 ```
 
-[検査スクリプト](scripts/check.sh) は同梱した公式 JSON の SHA-256、ビルド、652例、回帰試験、公理の表示、IG の正負の試験、AST の比較、インライン試験、実行ファイルを介した HTML 再検証を行う。[クリーンビルドの記録](results/clean-build.txt) と [公理の一覧](results/axioms.txt) を参照。例ごとの HTML のハッシュは [spec-details.jsonl](results/spec-details.jsonl) にある。次のコマンドで同じ形式を出力できる。
+[検査スクリプト](scripts/check.sh) は同梱した公式 JSON の SHA-256、ビルド、652例、回帰試験、拡張の正負例、字句境界、172宣言の依存公理の検査、IG の正負の試験、AST の比較、インライン試験、実行ファイルを介した HTML 再検証を行う。[クリーンビルドの記録](results/clean-build.txt) と [公理の一覧](results/axioms.txt) を参照。例ごとの HTML のハッシュは [spec-details.jsonl](results/spec-details.jsonl) にある。次のコマンドで同じ形式を出力できる。
 
 ```sh
 python3 scripts/spec_details.py > my-results.jsonl
@@ -73,6 +85,10 @@ def sampleWord := "+ + ~~~\n    x\n    y\n"
 
 | 対象 | ファイル |
 |---|---|
+| 型付き DSL と言語クラス | [Extensions](CM/Extensions.lean)・[Language](CM/Ext/Language.lean)・[CommonMark](CM/Ext/CommonMark.lean) |
+| 有限属性、スタック、先読み | [Attr](CM/Ext/Attr.lean)・[Stack](CM/Ext/Stack.lean)・[StackTest](CM/Ext/StackTest.lean)・[Look](CM/Ext/Look.lean)・[Combined](CM/Ext/Combined.lean) |
+| 字句と参照 | [PEG](CM/Ext/PEG.lean)・[Boundary](CM/Ext/Boundary.lean)・[Body](CM/Ext/Body.lean)・[Label](CM/Ext/Label.lean)・[Reference](CM/Ext/Reference.lean)・[RefsLook](CM/Ext/RefsLook.lean) |
+| 文脈による選択 | [Priority](CM/Ext/Priority.lean)・[Dash](CM/Ext/Dash.lean)・[Indent](CM/Ext/Indent.lean)・[Delim](CM/Ext/Delim.lean)・[Nearest](CM/Ext/Nearest.lean) |
 | Aho の規則、帰納的定義、検査器、有界探索、表面構文 | [Indexed](CM/Indexed.lean)・[IGSearch](CM/IGSearch.lean)・[Notation](CM/Notation.lean) |
 | 入れ子リストの木クエリと純粋な文法 | [Nested](CM/Nested.lean)・[NestedView](CM/NestedView.lean)・[NestedIG](CM/NestedIG.lean)・[NestedFSM](CM/NestedFSM.lean) |
 | 半線形性と全文字への持ち上げ | [Nonsemi](CM/Nonsemi.lean)・[NestedCounts](CM/NestedCounts.lean)・[FullParikh](CM/FullParikh.lean) |

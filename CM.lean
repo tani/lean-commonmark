@@ -5,3 +5,4 @@ import CM.Trace
 import CM.IndexedResults
 import CM.IGSearch
 import CM.DocumentIG
+import CM.Ext.CommonMark

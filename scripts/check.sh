@@ -9,7 +9,9 @@ fi
 lake build
 .lake/build/bin/spec
 lake env lean --run test/Regression.lean
-lake env lean test/Audit.lean
+lake env lean --run test/ExtChecks.lean
+lake env lean --run test/ExtLexical.lean
+python3 scripts/audit.py
 lake build indexed_checks
 python3 scripts/indexed_checks.py --exe .lake/build/bin/indexed_checks
 lake env lean --run test/SpanCheck.lean

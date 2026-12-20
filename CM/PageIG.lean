@@ -113,9 +113,11 @@ def replay (src : Source) (es : Events) : Option Forest := do
   guard (finished && s.pos == src.size)
   return (s.seq.finish.reverse, s.refs)
 
+def table : IG.Table grammar := IG.Table.hashed grammar
+
 def execute (src : Source) (cert : Cert) : Option Forest := do
   guard (decide (cert = certificate src))
-  guard (grammar.check cert (tape src))
+  guard (table.check cert (tape src))
   replay src (events cert)
 
 theorem canonical {src : Source} {cert : Cert} {result : Forest}
@@ -128,7 +130,7 @@ theorem execute_sound {src : Source} {cert : Cert} {result : Forest}
     grammar.Generates (tape src) ∧ replay src (events cert) = some result := by
   obtain ⟨_,_,checked⟩ := Option.bind_eq_some.mp h
   obtain ⟨_,ok,replayed⟩ := Option.bind_eq_some.mp checked
-  exact ⟨grammar.check_sound (cert := cert) (by simpa [guard] using ok),replayed⟩
+  exact ⟨grammar.check_sound (cert := cert) (by simpa [guard, IG.Table.check_eq] using ok),replayed⟩
 
 def gather (ps : List (α × Nat)) : List α × Nat := (ps.map Prod.fst, (ps.map Prod.snd).sum)
 

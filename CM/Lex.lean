@@ -1,5 +1,5 @@
 import CM.Data
-import CM.PEG
+import CM.Ext.Lex
 
 /-!
 # CommonMark 0.31.2 lexical grammar
@@ -46,14 +46,18 @@ def processingInstruction := lit "<?" ⋄ through "?>"
 def declaration := lit "<!" ⋄ letter ⋄ through ">"
 def cdata := lit "<![CDATA[" ⋄ through "]]>"
 
-def htmlRules : List (Rule Chars (String × Chars)) := [
-  rule "OpenTag" openTag.capture,
-  rule "ClosingTag" closeTag.capture,
-  rule "HTMLComment" comment.capture,
-  rule "ProcessingInstruction" processingInstruction.capture,
-  rule "Declaration" declaration.capture,
-  rule "CDATA" cdata.capture
+def htmlAlternatives : List IG.LexArm := [
+  ⟨"OpenTag", openTag⟩,
+  ⟨"ClosingTag", closeTag⟩,
+  ⟨"HTMLComment", comment⟩,
+  ⟨"ProcessingInstruction", processingInstruction⟩,
+  ⟨"Declaration", declaration⟩,
+  ⟨"CDATA", cdata⟩
 ]
+
+def htmlRules := IG.LexArm.rules htmlAlternatives
+def htmlWinner := IG.LexArm.winner htmlAlternatives
+def wholeTag := IG.Probe.peg ((openTag /ₚ closeTag) ⋄ eof)
 
 -- §6.5. The scheme and DNS labels have independent length constraints.
 def scheme := letter ⋄ plus (alnum /ₚ oneOf "+.-")
@@ -155,7 +159,7 @@ end Lex
 def rawHtml (cs : Chars) : Option (String × Chars) := derive Lex.htmlRules cs
 
 def completeTag (s : String) : Bool :=
-  ((PEG.seq (.alt Lex.openTag Lex.closeTag) .eof).run s.toList).isSome
+  Lex.wholeTag.run s.toList
 
 def autolink := derive [
   rule "URIAutolink" Lex.uri,

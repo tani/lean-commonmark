@@ -1,4 +1,4 @@
-import CM.Indexed
+import CM.Ext.Runtime
 import CM.InlineProof
 
 /-!
@@ -20,7 +20,7 @@ open InlineGrammar
 inductive Tok where
   | bs | tick | amp | lt | gt | star | under | bang | lb | rb | lp | rp
   | sp | tab | lf | semi | hash | alpha | digit | punct | other
-  deriving Repr, DecidableEq
+  deriving Repr, DecidableEq, Hashable
 
 def tokenize : Char → Tok
   | '\\' => .bs | '\x60' => .tick | '&' => .amp | '<' => .lt | '>' => .gt
@@ -37,7 +37,7 @@ private def alphabet : List Tok := [
 
 inductive Kind where
   | escape | entity | code | auto | html | delim | image | link | close | br | text
-  deriving Repr, DecidableEq
+  deriving Repr, DecidableEq, Hashable
 
 def priority : List Kind :=
   [.escape,.entity,.code,.auto,.html,.delim,.image,.link,.close,.br,.text]
@@ -45,7 +45,7 @@ def priority : List Kind :=
 inductive Class where
   | any | asciiPunct | refChar | web | nonTick | hspace | textStart | regular
   | stars | underscores | spaces | ticks
-  deriving Repr, DecidableEq
+  deriving Repr, DecidableEq, Hashable
 
 private def classes : List Class := [
   .any, .asciiPunct, .refChar, .web, .nonTick, .hspace, .textStart, .regular,
@@ -70,11 +70,11 @@ private def member (c : Class) (t : Tok) : Bool :=
 inductive Sym where
   | span | atom (k : Kind) | one (c : Class) | many (c : Class)
   | seed | width | equal | body | more | shortStart | shorter | longer
-  deriving Repr, DecidableEq
+  deriving Repr, DecidableEq, Hashable
 
 inductive Flag where
   | bottom | unit
-  deriving Repr, DecidableEq
+  deriving Repr, DecidableEq, Hashable
 
 abbrev R := IG.Rule Sym Flag Tok
 abbrev Cert := List R
@@ -244,8 +244,10 @@ private def replay : List (Kind × Nat) → State → Option State
     guard (s.rest.length == n + t.rest.length)
     replay ks t
 
+def table : IG.Table grammar := IG.Table.hashed grammar
+
 def execute (refs : Refs) (src : String) (cert : Cert) : Option (List Inline × Nat) := do
-  guard (grammar.check cert (src.toList.map tokenize))
+  guard (table.check cert (src.toList.map tokenize))
   let t ← replay (actions cert) { refs, rest := src.toList }
   return (resolve t.items, cert.length)
 
