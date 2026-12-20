@@ -9,3 +9,4 @@ import CM.Ext.CommonMark
 import CM.Whole
 import CM.Surface
 import CM.ConjunctiveBoundary
+import CM.Sync

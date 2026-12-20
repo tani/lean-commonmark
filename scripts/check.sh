@@ -23,6 +23,10 @@ lake env lean --run test/Surface.lean
 lake env lean --run test/Conjunctive.lean
 lake env lean --run test/SurfacePositions.lean
 python3 scripts/surface_cli.py
+lake env lean --run test/SyncRole.lean
+lake env lean --run test/SyncIG.lean
+lake env lean --run test/Sync.lean
+python3 scripts/sync_cli.py
 python3 scripts/audit.py
 lake build indexed_checks
 python3 scripts/indexed_checks.py --exe .lake/build/bin/indexed_checks

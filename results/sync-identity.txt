@@ -1,0 +1,6 @@
+cmp cm (previous surface build, current sync build) | identical
+30396b42b825a8001194f008ce39960b389902bab469598301e89724489406ca  .lake/build/bin/cm
+cmp surface (previous surface build, current sync build) | identical
+d9a62b939cd1d400761b165c9afa8d314248a6bc49efe7fe317c76113bd8b5f7  .lake/build/bin/surface
+cmp cm --rules | identical
+44a8de859d2d1dbe2d902e1cfee35bfd22495db696c02f502f79c7fa136783c1  cm --rules

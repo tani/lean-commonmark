@@ -1,0 +1,15 @@
+A  surface --html-jsonl (syntax, interpretation and HTML)
+B  cmsync --direct-html-jsonl (also emits cells in memory and decodes the tree)
+one warm-up each; 9 alternating pairs; 1956 documents per process; all HTML verified
+pair  order   base_cpu_s  new_cpu_s  base_wall_s new_wall_s
+   1     AB     0.260254   0.190154     0.266957   0.195162
+   2     BA     0.238471   0.487715     0.239301   0.491538
+   3     AB     0.207088   0.498080     0.208285   0.501018
+   4     BA     0.157812   0.333395     0.159375   0.336841
+   5     AB     0.243062   0.167561     0.244016   0.168597
+   6     BA     0.087189   0.472588     0.088444   0.473283
+   7     AB     0.240585   0.164013     0.241954   0.165713
+   8     BA     0.174018   0.505551     0.175981   0.508427
+   9     AB     0.255973   0.179871     0.255946   0.183617
+CPU median: 0.238471 -> 0.333395 s (+39.8%)
+wall median: 0.239301 -> 0.336841 s (+40.8%)

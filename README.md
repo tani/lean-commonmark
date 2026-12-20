@@ -2,6 +2,23 @@
 
 **Lean 4.19.0 / CommonMark 0.31.2 / 公式例 652件中652件が HTML 完全一致**
 
+## 文字同期注釈と有限個の IL の共通部分
+
+[研究ノート](CommonMark-Sync.md)・[中心定理](CM/Sync.lean)・[定理の型](results/sync-statements.txt)・[全検査](results/sync-check.txt)
+
+Unicode スカラーごとに原文 1 文字、役割、有限の木情報を対応付ける。**全文書の正準な同期注釈は IL にも MCFL にも属さない。有限個の IL の共通部分に属するかは未解決である。**
+
+- [復元と同値性](CM/Sync/Document.lean) を全入力で証明した。全 652 例で木と HTML は直接復元できた。1 文字あたり平均 32 記号を超える場合は明示的に再解析する。全入力でこの上限を満たすかは未証明である。
+- [構造だけの射影](CM/Sync/Shape.lean) は語彙値を持たない。[非所属の証明](CM/Sync/Lower.lean) はこの射影と、再解析の発生しない部分言語にも適用した。
+- [段落とフェンスの観測](CM/Sync/Stage.lean) は通常の IL 2 個の交差である。木の型、パケット配置、役割の局所条件を加えた 3 個の IL の交差は正準な注釈をすべて含む。逆方向の反例と、[不足する二条件](CM/Sync/Boundary.lean) を証明した。
+- 既存の [cm と surface の実行ファイルは同一](results/sync-identity.txt)。新しい実行ファイルを使うと原文に同期した列を確認できる。
+
+```sh
+printf '%s' '*a*' | .lake/build/bin/cmsync
+printf '%s' '*a*' | .lake/build/bin/cmsync --full
+printf '%s' '*a*' | .lake/build/bin/cmsync --direct-html
+```
+
 ## 連言付きインデックス文法
 
 [研究ノート](CommonMark-Conjunctive.md)・[型付き DSL](CM/Conjunctive.lean)・[探索器](CM/ConjunctiveSearch.lean)・[検査記録](results/conjunctive-check.txt)
@@ -62,7 +79,7 @@ lake exe spec
 sh scripts/check.sh
 ```
 
-[検査スクリプト](scripts/check.sh) は同梱した公式 JSON の SHA-256、ビルド、652例、回帰試験、拡張の正負例、字句境界、全文書の符号化、2種類のコピーの帰着例、構文注釈と位置、19,608通りの操作列、418宣言の依存公理、IG の正負例、AST の比較、インライン、実行ファイルを介した HTML 再検証を扱う。[前版のクリーンビルドの記録](results/clean-build.txt) と [公理の一覧](results/axioms.txt) を参照。例ごとの HTML のハッシュは [spec-details.jsonl](results/spec-details.jsonl) にある。次のコマンドで同じ形式を出力できる。
+[検査スクリプト](scripts/check.sh) は同梱した公式 JSON の SHA-256、ビルド、652例、回帰試験、拡張の正負例、字句境界、全文書の符号化、2種類のコピーの帰着例、構文注釈と位置、19,608通りの操作列、同期注釈と直接復号、502宣言の依存公理、IG の正負例、AST の比較、インライン、実行ファイルを介した HTML 再検証を扱う。[前版のクリーンビルドの記録](results/clean-build.txt) と [公理の一覧](results/axioms.txt) を参照。例ごとの HTML のハッシュは [spec-details.jsonl](results/spec-details.jsonl) にある。次のコマンドで同じ形式を出力できる。
 
 ```sh
 python3 scripts/spec_details.py > my-results.jsonl

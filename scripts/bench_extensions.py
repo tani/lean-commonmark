@@ -17,8 +17,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", required=True)
     parser.add_argument("--candidate", default=".lake/build/bin/cm")
-    parser.add_argument("--surface", action="store_true",
-                        help="use --html-jsonl on the candidate surface executable")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--surface", action="store_true",
+                      help="use --html-jsonl on the candidate surface executable")
+    mode.add_argument("--sync", action="store_true",
+                      help="compare surface --html-jsonl to cmsync --direct-html-jsonl")
     parser.add_argument("--pairs", type=int, default=9)
     parser.add_argument("--cycles", type=int, default=3)
     args = parser.parse_args()
@@ -42,6 +45,10 @@ def main():
 
     binaries = [[args.baseline, "--jsonl"],
                 [args.candidate, "--html-jsonl" if args.surface else "--jsonl"]]
+    if args.sync:
+        binaries = [[args.baseline, "--html-jsonl"], [args.candidate, "--direct-html-jsonl"]]
+        print("A  surface --html-jsonl (syntax, interpretation and HTML)")
+        print("B  cmsync --direct-html-jsonl (also emits cells in memory and decodes the tree)")
     samples = [[], []]
     for binary in binaries:
         measure(binary)

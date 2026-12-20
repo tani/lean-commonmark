@@ -1,0 +1,28 @@
+CM.Sync.source_eq (xs : CM.Chars) : source (annotate xs) = xs
+CM.Sync.length_eq (xs : CM.Chars) : List.length (annotate xs) = List.length xs
+CM.Sync.unique (xs : CM.Chars) : ∃ w, language w ∧ source w = xs ∧ ∀ (v : Word), language v → source v = xs → v = w
+CM.Sync.direct_iff (xs : CM.Chars) :
+  direct (annotate xs) = some (CM.Surface.parse { data := xs }) ↔ Fits xs (CM.Surface.parse { data := xs })
+CM.Sync.read_annotate (xs : CM.Chars) : readTree (annotate xs) = some (CM.Surface.parse { data := xs })
+CM.Sync.reconstruct_eq (s : String) : reconstruct (annotate s.toList) = some (CM.parse s)
+CM.Sync.parses_iff (s : String) (d : CM.Document) : CM.Parses s d ↔ reconstruct (annotate s.toList) = some d
+CM.Sync.html_eq (s : String) : Option.map CM.Html.render (reconstruct (annotate s.toList)) = some (CM.toHtml s)
+CM.Sync.check_iff (w : Word) (d : CM.Surface.Document) :
+  check w = some d ↔ language w ∧ d = CM.Surface.parse { data := source w }
+CM.Sync.Skeleton.read_shape (xs : CM.Chars) :
+  Skeleton.read (shape xs) = some (Skeleton.forest (CM.Surface.parse { data := xs }).trees) ↔ Packed xs
+CM.Sync.classification : ¬CM.IG.Indexed language ∧ ¬CM.Whole.Lower.MCFL language
+CM.Sync.shape_separation : ¬CM.IG.Indexed shapeLanguage ∧ ¬CM.Whole.Lower.MCFL shapeLanguage
+CM.Sync.direct_separation : ¬CM.IG.Indexed directLanguage ∧ ¬CM.Whole.Lower.MCFL directLanguage
+CM.Sync.Stage.separation :
+  CM.IG.FiniteMeet Stage.language ∧ ¬CM.IG.Indexed Stage.language ∧ ¬CM.Whole.Lower.MCFL Stage.language
+CM.Sync.observe_shape (xs : CM.Chars) : observe (shape xs) = Stage.mark xs
+CM.Sync.Outline.indexed {A : Type} (d : CM.PEG.Finite.Domain A) (f : A → List CM.Surface.Edge) :
+  CM.IG.Indexed fun w => Outline.valid (List.flatMap f w)
+CM.Sync.Grammar.separation :
+  CM.IG.FiniteMeet Grammar.accepts ∧ ¬CM.IG.Indexed Grammar.accepts ∧ ¬CM.Whole.Lower.MCFL Grammar.accepts
+CM.Sync.Grammar.necessary (w : Word) (hw : language w) : Grammar.accepts w
+CM.Sync.Grammar.strict : Grammar.accepts Grammar.counterexample ∧ ¬language Grammar.counterexample
+CM.Sync.Grammar.exact_iff (w : Word) : language w ↔ Grammar.accepts w ∧ ownership w ∧ treeChoice w
+CM.Sync.Grammar.of_choices (r : CM.IG.FiniteMeet ownership) (t : CM.IG.FiniteMeet treeChoice) :
+  CM.IG.FiniteMeet language

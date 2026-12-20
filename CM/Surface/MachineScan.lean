@@ -150,21 +150,21 @@ private theorem bad_end {s t : State} (h : Derives s t) (hs : Bad s.items) : Bad
   | step p _ ih => exact ih (bad_step (first_iff.mp p) hs)
 
 
-private abbrev Brackets := List (Chars × Nat)
+abbrev Brackets := List (Chars × Nat)
 
-private def atPos (bs : Brackets) (xs : Stack) (n : Nat) (cs : Chars) (prev : Char := '.') :
+def atPos (bs : Brackets) (xs : Stack) (n : Nat) (cs : Chars) (prev : Char := '.') :
     State :=
   { refs := {}, rest := cs, prev, items := xs, height := n,
     brackets := bs.map (fun b => ⟨b.1,b.2,false,0⟩) }
 
-private def spelling (w : List Op) := w.flatMap token ++ ['z']
+def spelling (w : List Op) := w.flatMap token ++ ['z']
 
-private theorem escape (bs : Brackets) (xs : Stack) (n : Nat) (cs : Chars) (prev : Char)
+theorem escape (bs : Brackets) (xs : Stack) (n : Nat) (cs : Chars) (prev : Char)
     {t : State} (h : Derives (atPos bs (.node (.text ".") :: xs) (n+1) cs) t) :
     Derives (atPos bs xs n ('\\' :: '.' :: cs) prev) t := by
   exact .step (first_iff.mpr rfl) h
 
-private def lit (s : String) := Item.node (.text s)
+def lit (s : String) := Item.node (.text s)
 
 private def Outcome (w : List Op) (k : Nat) (xs : Stack) (t : State) : Prop :=
   if (runCounter k w).isSome then ∃ ys, Tape w ys ∧ t.items.reverse = xs.reverse ++ ys
@@ -190,14 +190,14 @@ private theorem post (bs : Brackets) (xs : Stack) (n : Nat) (cs : Chars) (prev :
     Derives (atPos bs xs n ('a' :: '\\' :: '.' :: cs) prev) t := by
   exact .step (first_iff.mpr rfl) (escape bs (lit "a" :: xs) (n+1) cs 'a' h)
 
-private theorem opening (bs : Brackets) (xs : Stack) (n : Nat) (cs : Chars) (b : Bool)
+theorem opening (bs : Brackets) (xs : Stack) (n : Nat) (cs : Chars) (b : Bool)
     {t : State} (h : Derives (atPos bs (lit "." :: lit "a" :: .run (opener b) :: xs)
       (n+3) cs) t) :
     Derives (atPos bs xs n (token (.push b) ++ cs)) t := by
   have next := post bs (.run (opener b) :: xs) (n+1) cs (marker b) h
   cases b <;> exact .step (first_iff.mpr rfl) next
 
-private theorem closing (bs : Brackets) (xs : Stack) (n : Nat) (cs : Chars) (b : Bool)
+theorem closing (bs : Brackets) (xs : Stack) (n : Nat) (cs : Chars) (b : Bool)
     {t : State} (h : Derives (atPos bs (lit "." :: .run (closer b) :: lit "a" :: xs)
       (n+3) cs) t) :
     Derives (atPos bs xs n (token (.pop b) ++ cs)) t := by
@@ -208,7 +208,7 @@ private theorem closing (bs : Brackets) (xs : Stack) (n : Nat) (cs : Chars) (b :
   cases b <;> exact .step (first_iff.mpr rfl) endStep
 
 
-private theorem decrement (bs : Brackets) (xs : Stack) (n : Nat) (cs : Chars)
+theorem decrement (bs : Brackets) (xs : Stack) (n : Nat) (cs : Chars)
     {t : State} (h : Derives (atPos bs.tail (lit "." :: lit "]" :: xs) (n+2) cs) t) :
     Derives (atPos bs xs n (token .dec ++ cs)) t := by
   apply Derives.step _ (escape bs.tail (lit "]" :: xs) (n+1) cs ']' h)
