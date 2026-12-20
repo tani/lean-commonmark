@@ -16,13 +16,13 @@ namespace Physical
 open BlockGrammar
 open Whole.References (Progress)
 
-private structure File where
+structure File where
   lines : Source
   bounds : Array Nat
 
 /-- One entry per physical line and a sentinel for the end of the file.
 Normalization preserves scalar counts except for CRLF. -/
-private def index (s : String) : File := Id.run do
+def index (s : String) : File := Id.run do
   let lines := splitSource (normalize s)
   let mut bounds := #[0]
   let mut pos := 0
@@ -49,7 +49,7 @@ private def File.offset (src : File) (i col : Nat) : Nat := Id.run do
     pos := pos + 1
   return pos
 
-private structure Output where
+structure Output where
   defs : Array Span := #[]
   nodes : Array Span := #[]
 
@@ -158,7 +158,7 @@ private def leaf (src : File) (inlineSpans : String → List Span)
 decides if a sibling item extends the existing list instead of opening one.
 The definition tape need not be carried here. The block dispatcher never
 reads it, and `gather` records every binding separately. -/
-private def walk (src : File) (inlineSpans : String → List Span) :
+def walk (src : File) (inlineSpans : String → List Span) :
     Nat → Input → Output → Progress × Output
   | 0, input, out => (⟨{},input.idx,[]⟩,out)
   | depth+1, input, out => Id.run do

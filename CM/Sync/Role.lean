@@ -37,7 +37,7 @@ theorem mem_roles (r : Role) : r ∈ allRoles := by cases r <;> decide
 namespace Role
 open BlockGrammar
 
-private def eol (c : Char) := c == '\n' || c == '\r'
+def eol (c : Char) := c == '\n' || c == '\r'
 
 /-- Necessary local constraints, even if the supplied spans do not come
 from a parse. Roles determined only by span offsets are unrestricted. -/
@@ -51,7 +51,7 @@ def allowed (c : Char) : Role → Bool
   | .fenceClose => c == '~' || c == '`'
   | _ => true
 
-private structure FencePos where
+structure FencePos where
   first : Nat
   width : Nat
   infoEnd : Nat
@@ -60,7 +60,7 @@ private structure FencePos where
 
 /-- Drop at most one terminating CRLF, CR or LF. The closing candidate
 must be on a different physical line from the opening delimiter. -/
-private def lastLine (a : Array Char) (lo hi : Nat) : Nat × Nat := Id.run do
+def lastLine (a : Array Char) (lo hi : Nat) : Nat × Nat := Id.run do
   let mut j := min hi a.size
   if j > lo && a[j-1]? == some '\n' then j := j-1
   if j > lo && a[j-1]? == some '\r' then j := j-1
@@ -72,7 +72,7 @@ private def lastLine (a : Array Char) (lo hi : Nat) : Nat × Nat := Id.run do
 
 /-- Use the same column, tab and container tests as the block grammar.
 Only the first and last physical line of a code block need inspecting. -/
-private def fencePos (a : Array Char) (cs : Chars) (col : Nat) (span : Span)
+def fencePos (a : Array Char) (cs : Chars) (col : Nat) (span : Span)
     (revPath : List Frame) : Option FencePos := do
   let line := cs.takeWhile (!eol ·)
   let .fence f := opening ⟨⟨line,col⟩,none⟩ false | none
@@ -83,6 +83,13 @@ private def fencePos (a : Array Char) (cs : Chars) (col : Nat) (span : Span)
       stop - (final.line.strip 3).chars.length
     else span.stop
   return ⟨first,f.width,span.start + line.length,last⟩
+
+@[inline] def FencePos.atScalar (f : FencePos) (c : Char) (i : Nat) : Role :=
+  if i < f.first then .plain
+  else if i < f.first+f.width then .fenceOpen
+  else if i < f.infoEnd then .fenceInfo
+  else if i ≥ f.last && (c == '~' || c == '`') then .fenceClose
+  else .codeBlock
 
 /-- Literal roles impose no restriction on the source character. This
 proof is erased at runtime and covers both plain and decoded text. -/
@@ -186,12 +193,7 @@ private def classify (a : Array Char) (i : Nat) (c : Char) (o : Owner) : Role :=
   | .codeBlock =>
     match o.fence with
     | none => .codeBlock
-    | some f =>
-      if i < f.first then .plain
-      else if i < f.first+f.width then .fenceOpen
-      else if i < f.infoEnd then .fenceInfo
-      else if i ≥ f.last && (c == '~' || c == '`') then .fenceClose
-      else .codeBlock
+    | some f => f.atScalar c i
 
 private theorem bracket_allowed (a : Array Char) (i : Nat) (c : Char)
     (o : Owner) (image ref : Bool) : allowed c (bracket a i c o image ref) = true := by
@@ -208,6 +210,7 @@ private theorem classify_allowed (a : Array Char) (i : Nat) (c : Char)
     | exact o.literal.property c
     | apply bracket_allowed
     | repeat' first | rfl | assumption | split
+  all_goals try unfold FencePos.atScalar; repeat' first | rfl | split
   all_goals simp_all [allowed]
 
 private structure State where
@@ -286,6 +289,46 @@ theorem project_allowed (xs : Chars) (pos : Positions) :
     {wait := pos.2.merge pos.1 (fun x y => x.start ≤ y.start)}
   rw [project,hw,List.reverse_nil,List.nil_append]
   exact h
+
+private def fenceOwner (f : FencePos) (stop : Nat) : Owner :=
+  {span := ⟨.codeBlock,0,stop⟩, path := [], quotes := 0, fence := some f}
+
+private theorem walk_fence (a : Array Char) (f : FencePos) (stop : Nat)
+    (cs : Chars) (i : Nat) (s : State) (acc : List Role) (bound : i + cs.length ≤ stop)
+    (ready : cs ≠ [] → enter a i s.col cs s.wait
+      (s.active.dropWhile (fun p => p.span.stop ≤ i)) = ([],[fenceOwner f stop])) :
+    walk a cs i s acc = acc.reverse ++ (cs.zipIdx i).map (fun p => f.atScalar p.1 p.2) := by
+  induction cs generalizing i s acc with
+  | nil => simp [walk]
+  | cons c cs ih =>
+    have noQuote : s.prefixQuotes.any (· < 0) = false := by cases s.prefixQuotes <;> simp
+    have noUpdate : (f.atScalar c i == .linkClose || f.atScalar c i == .refClose) = false := by
+      unfold FencePos.atScalar
+      repeat' first | rfl | split
+    rw [walk]
+    have head := ready (by simp)
+    simp only [step,head,fenceOwner,noQuote,Bool.and_false,Bool.false_eq_true,↓reduceIte,
+      classify,noUpdate]
+    rw [ih _ _ _ (by simp at bound; omega)]
+    · simp
+    · intro h
+      have hcs := List.length_pos_iff.mpr h
+      simp only [List.length_cons] at bound
+      simp [List.dropWhile_cons,show ¬stop ≤ i+1 by omega,enter,fenceOwner]
+
+/-- A single top-level fenced block has no nested inline spans. Once
+the two physical lines of markers have been located, the complete sweep
+therefore reduces to the same test at each scalar index. -/
+theorem project_fence (xs : Chars) (f : FencePos)
+    (h : fencePos xs.toArray xs 0 ⟨.codeBlock,0,xs.length⟩ [] = some f) :
+    project xs ([],[⟨.codeBlock,0,xs.length⟩]) =
+      (xs.zipIdx).map (fun p => f.atScalar p.1 p.2) := by
+  unfold project
+  rw [walk_fence _ f xs.length _ _ _ _ (by simp)]
+  · rfl
+  · intro ne
+    have pos := List.length_pos_iff.mpr ne
+    simp [enter,owner,h,fenceOwner,ne]
 
 end Role
 

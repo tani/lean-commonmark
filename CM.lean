@@ -10,3 +10,4 @@ import CM.Whole
 import CM.Surface
 import CM.ConjunctiveBoundary
 import CM.Sync
+import CM.Sync.Choices

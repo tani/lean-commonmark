@@ -1,0 +1,38 @@
+CM.Sync.Choices.independent :
+  (∃ v, source v = sample ∧ Grammar.accepts v ∧ ownership v ∧ ¬treeChoice v) ∧
+    ∃ v, source v = sample ∧ Grammar.accepts v ∧ treeChoice v ∧ ¬ownership v
+CM.Sync.Choices.tree_separation : ¬CM.IG.Indexed treeChoice ∧ ¬CM.Whole.Lower.MCFL treeChoice
+CM.Sync.Choices.forest_separation :
+  ¬CM.IG.Indexed (forestChoice (CM.Surface.presence [])) ∧ ¬CM.Whole.Lower.MCFL (forestChoice (CM.Surface.presence []))
+CM.Sync.Choices.ownership_not_regular : ¬∃ p, ∀ (w : Word), pair (source w) → (p.run w = true ↔ ownership w)
+CM.Sync.Choices.ownership_indexed : CM.IG.Indexed fun w => twoRuns w ∧ ownership w
+CM.Sync.Choices.tree_meet : CM.IG.FiniteMeet fun w => twoRuns w ∧ treeChoice w
+CM.Sync.Choices.two (w : Word) : twoRuns w ∧ language w ↔ first w ∧ lengthTest w
+CM.Sync.Choices.language_meet : CM.IG.FiniteMeet fun w => twoRuns w ∧ language w
+CM.Sync.Choices.no_replay (w : Word) (input : twoRuns w) (good : language w) :
+  direct w = some (CM.Surface.parse { data := source w })
+CM.Sync.Choices.remainder :
+  (CM.IG.FiniteMeet ownership ↔ CM.IG.FiniteMeet fun w => ¬twoRuns w ∧ ownership w) ∧
+    (CM.IG.FiniteMeet treeChoice ↔ CM.IG.FiniteMeet fun w => ¬twoRuns w ∧ treeChoice w) ∧
+      (CM.IG.FiniteMeet language ↔ CM.IG.FiniteMeet fun w => ¬twoRuns w ∧ language w)
+CM.Sync.Choices.table_direct {w : Word} {d : CM.Surface.Document} (h : direct w = some d) :
+  table.run w = CM.Surface.presence d.definitions
+CM.Sync.Choices.fixed_direct (w : Word) :
+  directLanguage w ↔
+    Layout.probe.run w = true ∧ definitionChoice w ∧ forestChoice (table.run w) w ∧ roleChoice (table.run w) w
+CM.IG.FiniteMeet.select {A X : Type} (d : CM.PEG.Finite.Domain A) (p : CM.IG.Probe A X) (L : X → CM.IG.Lang A)
+  (h : ∀ (x : X), CM.IG.FiniteMeet (L x)) : CM.IG.FiniteMeet fun w => L (p.run w) w
+CM.Sync.Choices.by_tables (defs : CM.IG.FiniteMeet definitionChoice)
+  (trees : ∀ (m : CM.Whole.Deferred.Presence), CM.IG.FiniteMeet (forestChoice m))
+  (roles : ∀ (m : CM.Whole.Deferred.Presence), CM.IG.FiniteMeet (roleChoice m)) : CM.IG.FiniteMeet directLanguage
+CM.Sync.Choices.partition_iff : CM.IG.FiniteMeet language ↔ CM.IG.FiniteMeet directLanguage ∧ CM.IG.FiniteMeet fallback
+CM.Sync.Choices.Refined.improved : Grammar.accepts Grammar.counterexample ∧ ¬Refined.accepts Grammar.counterexample
+CM.Sync.Choices.Refined.strict : ∃ w, Refined.accepts w ∧ ¬language w
+CM.Sync.Choices.Refined.separation :
+  CM.IG.FiniteMeet Refined.accepts ∧ ¬CM.IG.Indexed Refined.accepts ∧ ¬CM.Whole.Lower.MCFL Refined.accepts
+CM.Sync.Choices.Refined.exact_iff (w : Word) :
+  language w ↔ Refined.accepts w ∧ (¬twoRuns w → ownership w ∧ treeChoice w)
+CM.Sync.Choices.inspect_spec (w : Word) :
+  (inspect w).layout = Layout.probe.run w ∧
+    ((inspect w).roles = true ↔ ownership w) ∧ ((inspect w).tree = true ↔ treeChoice w)
+CM.Sync.Choices.inspect_iff (w : Word) : (inspect w).ok = true ↔ language w

@@ -1,0 +1,11 @@
+Existing surface build compared to choices revision on Linux x86_64 with Lean 4.19.0
+cm byte-identical = True
+ baseline sha256 30396b42b825a8001194f008ce39960b389902bab469598301e89724489406ca
+ current  sha256 30396b42b825a8001194f008ce39960b389902bab469598301e89724489406ca
+surface byte-identical = False
+ baseline sha256 d9a62b939cd1d400761b165c9afa8d314248a6bc49efe7fe317c76113bd8b5f7
+ current  sha256 86b41b7e202f6594083672f68563e0d58790a7b1fc4098c1238ae176a70c72f6
+cm --rules byte-identical output, sha256 44a8de859d2d1dbe2d902e1cfee35bfd22495db696c02f502f79c7fa136783c1
+surface --jsonl byte-identical output on 1706 inputs, sha256 827f5daac546a569bbcba08e3ea684558114408043bbd68e5a789233e84fd6e9
+surface --html-jsonl byte-identical output on 1706 inputs, sha256 75ffb26a5db3aad362bc236fe462b0bebbb7601468e72647d90cefdcbf776f1e
+Inputs = 652 specification examples then ~^n LF ~^m for n = 3..33, m = 1..34 (outer n, inner m).
