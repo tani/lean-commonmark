@@ -20,6 +20,7 @@ lake env lean --run test/WholeDeferred.lean
 lake env lean --run test/Whole.lean
 python3 scripts/whole_cli.py
 lake env lean --run test/Surface.lean
+lake env lean --run test/Conjunctive.lean
 lake env lean --run test/SurfacePositions.lean
 python3 scripts/surface_cli.py
 python3 scripts/audit.py

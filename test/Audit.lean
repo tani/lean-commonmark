@@ -398,3 +398,32 @@ import CM
 #print axioms CM.IG.Smith.wrap_left
 #print axioms CM.IG.Smith.wrap_right
 #print axioms CM.IG.Smith.pump
+
+-- Conjunctive grammars and the boundary of the proved fragment.
+#print axioms CM.CIG.Grammar.sound
+#print axioms CM.CIG.Grammar.complete_search
+#print axioms CM.CIG.Grammar.iff_search
+#print axioms CM.CIG.Code.compile_iff
+#print axioms CM.CIG.Paragraph.emphasis_iff
+#print axioms CM.CIG.Paragraph.brackets_iff
+#print axioms CM.CIG.Paragraph.generates_iff
+#print axioms CM.CIG.Paragraph.parser_iff
+#print axioms CM.CIG.Paragraph.annotation_iff
+#print axioms CM.CIG.Paragraph.separation
+#print axioms CM.CIG.Paragraph.injective
+#print axioms CM.CIG.Paragraph.raw_iff
+#print axioms CM.CIG.Paragraph.program_iff
+#print axioms CM.CIG.Paragraph.markdown_iff
+#print axioms CM.CIG.Paragraph.source_separation
+#print axioms CM.CIG.Tracks.generates_iff
+#print axioms CM.CIG.Tracks.necessary
+#print axioms CM.CIG.Tracks.strict
+#print axioms CM.CIG.invariant
+#print axioms CM.CIG.Embed.iff_generate
+#print axioms CM.CIG.of_indexed
+#print axioms CM.CIG.blocks_iff
+#print axioms CM.CIG.inlines_iff
+#print axioms CM.CIG.page_sound
+#print axioms CM.CIG.span_universal
+#print axioms CM.CIG.strict_extension
+#print axioms CM.CIG.no_separate_tracks

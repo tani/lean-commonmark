@@ -2,6 +2,14 @@
 
 **Lean 4.19.0 / CommonMark 0.31.2 / 公式例 652件中652件が HTML 完全一致**
 
+## 連言付きインデックス文法
+
+[研究ノート](CommonMark-Conjunctive.md)・[型付き DSL](CM/Conjunctive.lean)・[探索器](CM/ConjunctiveSearch.lean)・[検査記録](results/conjunctive-check.txt)
+
+- [有限 IG からの変換](CM/ConjunctiveIG.lean) は言語を保存する。既存のブロックとインラインの規則も移植した。
+- [一段落の文法](CM/ConjunctiveSurface.lean) は強調と角括弧を同じ語で同時に検査する。[原文上の定理](CM/ConjunctiveMarkdown.lean) と [真の包含の証明](CM/ConjunctiveBoundary.lean) がある。
+- [全文書の構造検査](CM/ConjunctiveTracks.lean) は必要条件であり、逆向きの反例も証明済み。全文書の正準な注釈を生成する CIG と、既存のパーサーとの同値性は未解決である。HTML 出力の実行経路は従来どおりである。
+
 ## 原文を一度だけ残す構文注釈
 
 [研究ノート](CommonMark-Surface.md)・[中心定理](CM/Surface.lean)・[主要定理の型](results/surface-statements.txt)
@@ -54,7 +62,7 @@ lake exe spec
 sh scripts/check.sh
 ```
 
-[検査スクリプト](scripts/check.sh) は同梱した公式 JSON の SHA-256、ビルド、652例、回帰試験、拡張の正負例、字句境界、全文書の符号化、2種類のコピーの帰着例、構文注釈と位置、19,608通りの操作列、391宣言の依存公理、IG の正負例、AST の比較、インライン、実行ファイルを介した HTML 再検証を扱う。[クリーンビルドの記録](results/clean-build.txt) と [公理の一覧](results/axioms.txt) を参照。例ごとの HTML のハッシュは [spec-details.jsonl](results/spec-details.jsonl) にある。次のコマンドで同じ形式を出力できる。
+[検査スクリプト](scripts/check.sh) は同梱した公式 JSON の SHA-256、ビルド、652例、回帰試験、拡張の正負例、字句境界、全文書の符号化、2種類のコピーの帰着例、構文注釈と位置、19,608通りの操作列、418宣言の依存公理、IG の正負例、AST の比較、インライン、実行ファイルを介した HTML 再検証を扱う。[前版のクリーンビルドの記録](results/clean-build.txt) と [公理の一覧](results/axioms.txt) を参照。例ごとの HTML のハッシュは [spec-details.jsonl](results/spec-details.jsonl) にある。次のコマンドで同じ形式を出力できる。
 
 ```sh
 python3 scripts/spec_details.py > my-results.jsonl
