@@ -1,0 +1,55 @@
+CM.Whole.results :
+  ¬Lower.MCFL language ∧
+    ¬Lower.MCFL Sharing.language ∧
+      projection language = copies ∧
+        Lower.Conventional copies ∧
+          (CM.IG.Indexed language → CM.IG.Indexed copies) ∧
+            (CM.IG.Indexed Sharing.language → CM.IG.Indexed copies) ∧
+              ∀ (t : Word), Sharing.language t ∧ gate.run t = true ↔ SharedSlice.grammar.Generates t
+CM.Whole.not_conventional : ¬Lower.Conventional language
+CM.Whole.Sharing.not_conventional : ¬Lower.Conventional Sharing.language
+CM.Whole.language_iff (v : Word) : language v ↔ ∃ xs d, CM.Parses { data := xs } d ∧ v = encode xs d
+CM.Whole.same_analysis (xs : CM.Chars) (d : CM.Document) :
+  language (encode xs d) ↔ Sharing.language (Sharing.write xs d)
+CM.Whole.decode_iff (w : Word) (xs : CM.Chars) (d : CM.Document) : decode w = some (xs, d) ↔ w = encode xs d
+CM.Whole.Sharing.read_iff (w : Word) (xs : CM.Chars) (d : CM.Document) :
+  Sharing.read w = some (xs, d) ↔ w = Sharing.write xs d
+CM.Whole.Analysis.graph_iff (v : Word) :
+  language v ↔ ∃ xs d, decode v = some (xs, d) ∧ Analysis.Derives { data := xs } d
+CM.Whole.analysis_iff (s : String) (d : CM.Document) :
+  Analysis.Derives s d ↔
+    ∃ m, m ∈ CM.ExtRefs.stores [()] ∧ Deferred.grammar.Generates (Deferred.events m s) ∧ Deferred.finish m s = d
+CM.Whole.Emphasis.checked_iff (w : Emphasis.Word) :
+  Emphasis.checked.Generates w ↔ ∃ xs, Emphasis.Fresh xs ∧ (Emphasis.replay [] xs).fst = w
+CM.Whole.Emphasis.checked_inlines (refs : CM.Refs) (src : String) :
+  let items := (CM.InlineGrammar.scan src.length { refs := refs, rest := src.toList }).items;
+  Emphasis.checked.Generates (Emphasis.run items).fst ∧ (Emphasis.run items).snd = CM.inlines refs src
+CM.Whole.Priority.accepted_unique (s : CM.InlineGrammar.State) (empty : s.brackets = []) :
+  ∃ a w,
+    (Priority.Path s a w (CM.InlineGrammar.scan (List.length s.rest) s) ∧ Priority.grammar.Generates w) ∧
+      ∀ (b : Priority.Actions) (z : List Priority.Token) (t : CM.InlineGrammar.State),
+        Priority.Path s b z t →
+          Priority.grammar.Generates z → b = a ∧ z = w ∧ t = CM.InlineGrammar.scan (List.length s.rest) s
+CM.Whole.Opening.opening_eq (v : CM.BlockGrammar.View) (interrupt : Bool) :
+  Opening.predict (Opening.profile v.line) interrupt v.missing.isSome =
+    Opening.kind (CM.BlockGrammar.opening v interrupt)
+CM.Whole.Deferred.parses_iff (s : String) (d : CM.Document) :
+  CM.Parses s d ↔
+    ∃ m, m ∈ CM.ExtRefs.stores [()] ∧ Deferred.grammar.Generates (Deferred.events m s) ∧ Deferred.finish m s = d
+CM.Whole.Deferred.parse_eq (s : String) : Deferred.finish (Deferred.witness s) s = CM.parse s
+CM.Whole.Triplicate.parse_iff (w : CM.Chars) (hw : Parens w) :
+  (∃ xs, CM.parse (Triplicate.source w) = [CM.Tree.para xs]) ↔ Dyck w
+CM.Whole.projection_eq : projection language = copies
+CM.Whole.indexed_implies_triple : CM.IG.Indexed language → CM.IG.Indexed copies
+CM.Whole.Exposure.indexed_implies_triple {T : Type} {e : CM.Chars → CM.Document → List T} (a : Exposure e)
+  (h : CM.IG.Indexed (Lower.Graph e)) : CM.IG.Indexed copies
+CM.Whole.Sharing.slice_iff (t : Word) : Sharing.language t ∧ gate.run t = true ↔ SharedSlice.grammar.Generates t
+CM.Whole.Direct.selected_iff (w u v : CM.Chars) (hw : Parens w) (hu : Parens u) (hv : Parens v) :
+  Direct.selected (Direct.source w u v).toList ↔ DyckTree w ∧ u = w ∧ v = w
+CM.Whole.Direct.image_eq : Direct.image = copies
+CM.Whole.Direct.indexed_implies_triple (h : CM.IG.Indexed Sharing.language) : CM.IG.Indexed copies
+CM.Whole.both_not_indexed_of_triple (external : ¬CM.IG.Indexed copies) :
+  ¬CM.IG.Indexed language ∧ ¬CM.IG.Indexed Sharing.language
+CM.Whole.no_program_of_triple (external : ¬CM.IG.Indexed copies) : ¬∃ p, ∀ (w : List Sym), p.denotes w ↔ language w
+CM.Whole.TripleGrammar.generates_iff (xs : CM.Chars) : TripleGrammar.grammar.Generates xs ↔ copies xs
+CM.Whole.TripleGrammar.arities : List.map (fun r => List.length r.output) TripleGrammar.grammar.rules = [1, 3, 3]

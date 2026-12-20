@@ -2,6 +2,18 @@
 
 **Lean 4.19.0 / CommonMark 0.31.2 / 公式例 652件中652件が HTML 完全一致**
 
+## 全文書の入力と構文木
+
+[全文書の研究ノート](CommonMark-Whole.md)、[中心定理](CM/Whole.lean)、[主要定理の型](results/whole-statements.txt) に、入力と解決済み構文木を対にした言語の結果をまとめた。対象はリンク先の括弧に深さ上限を設けない `CM.Parses` である。
+
+- 各リンクに URL とタイトルを展開する形式と、定義表の値を共有する形式の両方について、**全文書の非 MCFL 性を Lean で証明した**。先頭のコードブロックに対する有限状態の観測と2種類の重みを使う。
+- どちらも IL だと仮定すると、一種類の括弧の Dyck 言語を三重コピーした言語が IL になる。展開形式では[同一キーの3参照](CM/Whole/Obstruction.lean)、値共有形式では[定義と2個の直接リンク](CM/Whole/DirectProof.lean)を使って Lean で帰着を証明した。この三重コピーが IL に入らないという[既知の結果](https://arxiv.org/pdf/2405.08988#page=8)を適用すると、両形式の非 IL 性が従う。文献の定理自体は未形式化で、`both_not_indexed_of_triple` の明示的な引数である。
+- [強調の反復照合](CM/Whole/Emphasis.lean)、[参照の遅延解決](CM/Whole/Deferred.lean)、[優先順位](CM/Whole/Priority.lean)の検査を中間表現上の IG として分離した。[同じ文書に対する導出](CM/Whole/Analysis.lean)が元の解析結果と一致する。これらの検査を通常の HTML 変換時に追加実行する必要はない。
+
+通常の HTML 出力用の規則は直前の版 `308b93e` と同一である。CPU 時間の中央値の変化は[11組の計測](results/whole-benchmark.txt)で +5.3%、[21組の計測](results/whole-benchmark-long.txt)で −3.3% だった。測定条件と各符号化の適用範囲は研究ノートに記した。
+
+## 木クエリの分離
+
 [研究ノート](CommonMark-Indexed.md) に定義・証明・実験をまとめた。まず [分離定理](CM/IndexedResults.lean) と [8規則、9規則の純粋な文法](CM/LiteralIG.lean) を読むと、どの言語を証明対象にしたかが分かる。前版の CFG・Type-1 の証明と [前版の研究ノート](CommonMark-Grammar.md) も収録した。
 
 - 入れ子リストにおける木クエリの正則制限は、元の文字を数えた Parikh 像が非半線形で、MCFL に属さない。これを正確に生成する8規則の Aho 型 IG を定義した。
@@ -31,7 +43,7 @@ lake exe spec
 sh scripts/check.sh
 ```
 
-[検査スクリプト](scripts/check.sh) は同梱した公式 JSON の SHA-256、ビルド、652例、回帰試験、拡張の正負例、字句境界、172宣言の依存公理の検査、IG の正負の試験、AST の比較、インライン試験、実行ファイルを介した HTML 再検証を行う。[クリーンビルドの記録](results/clean-build.txt) と [公理の一覧](results/axioms.txt) を参照。例ごとの HTML のハッシュは [spec-details.jsonl](results/spec-details.jsonl) にある。次のコマンドで同じ形式を出力できる。
+[検査スクリプト](scripts/check.sh) は同梱した公式 JSON の SHA-256、ビルド、652例、回帰試験、拡張の正負例、字句境界、全文書の符号化、2種類のコピーの帰着例、288宣言の依存公理、IG の正負例、AST の比較、インライン、実行ファイルを介した HTML 再検証を扱う。[クリーンビルドの記録](results/clean-build.txt) と [公理の一覧](results/axioms.txt) を参照。例ごとの HTML のハッシュは [spec-details.jsonl](results/spec-details.jsonl) にある。次のコマンドで同じ形式を出力できる。
 
 ```sh
 python3 scripts/spec_details.py > my-results.jsonl
@@ -46,12 +58,16 @@ cmp my-results.jsonl results/spec-details.jsonl
 printf '%s\n' '+ + ~~~' '    x' '    y' | .lake/build/bin/cm --ast
 printf '%s\n' '~~~~' '~~~' 'x' | .lake/build/bin/cm --trace
 printf '%s\n' '> *Check* [this][r]' '' '[r]: /url' | .lake/build/bin/cm
+printf '[x]: p(())\n\n[x] [x] [x]' | .lake/build/bin/cm --syntax
+printf '[x]: p(())\n\n[x](<p(())>)[x](<p(())>)' | .lake/build/bin/cm --shared-syntax
 ```
 
 | オプション | 内容 |
 |---|---|
 | なし | 標準入力を HTML に変換する |
 | `--ast` | 参照解決後の木を Lean の `Repr` 形式で出力する |
+| `--syntax` | 原文と `CM.parse` の解決済み構文木を有限アルファベットの列として JSON 配列に出力する |
+| `--shared-syntax` | 原文と、定義表の URL・タイトルを共有する構文木を JSON 配列に出力する |
 | `--rules` | ブロックとインラインの有限 IG の全規則を出力する |
 | `--trace` | 規則適用数、ブロックの終端列・導出証明書・イベント列、最終 AST を出力する |
 | `--jsonl` | 行ごとに JSON 文字列を読み、HTML を JSON 文字列で返す |
@@ -85,6 +101,10 @@ def sampleWord := "+ + ~~~\n    x\n    y\n"
 
 | 対象 | ファイル |
 |---|---|
+| 全文書の定理と符号化 | [Whole](CM/Whole.lean)・[Code](CM/Whole/Code.lean)・[Read](CM/Whole/Read.lean)・[Sharing](CM/Whole/Sharing.lean) |
+| 全文書の非 MCFL 性 | [Graph](CM/Whole/Graph.lean)・[Lower](CM/Whole/Lower.lean) |
+| 参照・直接リンクの帰着 | [Triplicate](CM/Whole/Triplicate.lean)・[Obstruction](CM/Whole/Obstruction.lean)・[DirectProof](CM/Whole/DirectProof.lean)・[DyckMCFL](CM/Whole/DyckMCFL.lean) |
+| 選択、強調、定義抽出と参照 | [Opening](CM/Whole/Opening.lean)・[Priority](CM/Whole/Priority.lean)・[Emphasis](CM/Whole/Emphasis.lean)・[References](CM/Whole/References.lean)・[Deferred](CM/Whole/Deferred.lean)・[Analysis](CM/Whole/Analysis.lean) |
 | 型付き DSL と言語クラス | [Extensions](CM/Extensions.lean)・[Language](CM/Ext/Language.lean)・[CommonMark](CM/Ext/CommonMark.lean) |
 | 有限属性、スタック、先読み | [Attr](CM/Ext/Attr.lean)・[Stack](CM/Ext/Stack.lean)・[StackTest](CM/Ext/StackTest.lean)・[Look](CM/Ext/Look.lean)・[Combined](CM/Ext/Combined.lean) |
 | 字句と参照 | [PEG](CM/Ext/PEG.lean)・[Boundary](CM/Ext/Boundary.lean)・[Body](CM/Ext/Body.lean)・[Label](CM/Ext/Label.lean)・[Reference](CM/Ext/Reference.lean)・[RefsLook](CM/Ext/RefsLook.lean) |

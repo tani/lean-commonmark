@@ -1,145 +1,177 @@
 test/spec.json: OK
-✔ [2/143] Built CM.Tables
-✔ [3/143] Built CM.Tables:c.o
-✔ [4/143] Built CM.Weight
-✔ [5/143] Built CM.Base
-✔ [6/143] Built CM.Counter
-✔ [7/143] Built CM.Tree
-✔ [8/143] Built CM.Pumping
-✔ [9/143] Built CM.Judgment
-✔ [10/143] Built CM.MCFG
-✔ [11/143] Built CM.Data
-✔ [12/143] Built CM.Bound
-✔ [13/143] Built CM.Judgment:c.o
-✔ [14/143] Built CM.TypeOne
-✔ [15/143] Built CM.Base:c.o
-✔ [16/143] Built CM.Html
-✔ [17/143] Built CM.CFG
-✔ [18/143] Built CM.Tree:c.o
-✔ [19/143] Built CM.Data:c.o
-✔ [20/143] Built CM.PEG
-✔ [21/143] Built CM.Indexed
-✔ [22/143] Built CM.Linearization
-✔ [23/143] Built CM.PEGProof
-✔ [24/143] Built CM.PEG:c.o
-✔ [25/143] Built CM.MCProjection
-✔ [26/143] Built CM.Ext.Hom
-✔ [27/143] Built CM.Html:c.o
-✔ [28/143] Built CM.Ext.Class
-✔ [29/143] Built CM.PEGProof:c.o
-✔ [30/143] Built CM.Ext.Runtime
-✔ [31/143] Built CM.Indexed:c.o
-✔ [32/143] Built CM.Ext.Stack
-✔ [33/143] Built CM.Ext.Runtime:c.o
-✔ [34/143] Built CM.Ext.Attr
-✔ [35/143] Built CM.Ext.PEG
-✔ [36/143] Built CM.Ext.PEG:c.o
-✔ [37/143] Built CM.Notation
-✔ [38/143] Built CM.Ext.Look
-✔ [39/143] Built CM.Ext.Priority
-✔ [40/143] Built CM.Ext.Guard
-✔ [41/143] Built CM.Ext.Priority:c.o
-✔ [42/143] Built CM.IGSearch
-✔ [43/143] Built CM.Ext.StackTest
-✔ [44/143] Built CM.Ext.Look:c.o
-✔ [45/143] Built CM.Ext.Probe
-✔ [46/143] Built CM.Ext.Language
-✔ [47/143] Built CM.Ext.Lex
-✔ [48/143] Built CM.Ext.Probe:c.o
-✔ [49/143] Built CM.Ext.Combined
-✔ [50/143] Built CM.Ext.Lex:c.o
-✔ [51/143] Built CM.Ext.Boundary
-✔ [52/143] Built CM.Extensions
-✔ [53/143] Built CM.Lex
-✔ [54/143] Built CM.LexProof
-✔ [55/143] Built CM.LexProof:c.o
-✔ [56/143] Built CM.Destination
-✔ [57/143] Built CM.Destination:c.o
-✔ [58/143] Built CM.Inline
-✔ [59/143] Built CM.Lex:c.o
-✔ [60/143] Built CM.InlineProof
-✔ [61/143] Built CM.Ext.Delim
-✔ [62/143] Built CM.Ext.Body
-✔ [63/143] Built CM.Inline:c.o
-✔ [64/143] Built CM.InlineProof:c.o
-✔ [65/143] Built CM.Block
-✔ [66/143] Built CM.Fence
-✔ [67/143] Built CM.Parser
-✔ [68/143] Built CM.Ext.Nearest
-✔ [69/143] Built CM.Stable
-✔ [70/143] Built CM.Multi
-✔ [71/143] Built CM.SpanIG
-✔ [72/143] Built CM.Ext.Dash
-✔ [73/143] Built CM.FenceInput
-✔ [74/143] Built CM.Parser:c.o
-✔ [75/143] Built CM.BlockProof
-✔ [76/143] Built CM.FenceView
-✔ [77/143] Built CM.Intersection
-✔ [78/143] Built CM.FencePump
-✔ [79/143] Built CM.PageRules
-✔ [80/143] Built CM.BlockProof:c.o
-✔ [81/143] Built CM.Grammar
-✔ [82/143] Built CM.Ext.DelimValid
-✔ [83/143] Built CM.Block:c.o
-✔ [84/143] Built CM.Nonsemi
-✔ [85/143] Built CM.ParagraphProgress
-✔ [86/143] Built CM.LiteralProgress
-✔ [87/143] Built CM.SplitWeight
-✔ [88/143] Built CM.FenceGrammar
-✔ [89/143] Built CM.Ext.Refs
-✔ [90/143] Built CM.MarkerWeight
-✔ [91/143] Built CM.Ext.Indent
-✔ [92/143] Built CM.CFGIntersection
-✔ [93/143] Built CM.Grammar:c.o
-✔ [94/143] Built CM.Ext.RefsLook
-✔ [95/143] Built CM.SpanIG:c.o
-✔ [96/143] Built CM.DSL
-✔ [97/143] Built CM.PagePlan
-✔ [98/143] Built CM.DSL:c.o
-✔ [99/143] Built CM.PageRules:c.o
-✔ [100/143] Built CM.MultiIG
-✔ [101/143] Built CM.Consumption
-✔ [102/143] Built CM.Trace
-✔ [103/143] Built CM.PagePlan:c.o
-✔ [104/143] Built CM.Trace:c.o
-✔ [105/143] Built CM.Ext.Label
-✔ [106/143] Built CM.SpanProof
-✔ [107/143] Built CM.PageIG
-✔ [108/143] Built CM.PageProof
-✔ [109/143] Built CM.ResolveProof
-✔ [110/143] Built CM.Ext.Tokens
-✔ [111/143] Built Test
-✔ [112/143] Built CM.DocumentIG
-✔ [113/143] Built CM.Ext.Reference
-✔ [114/143] Built Main
-✔ [115/143] Built Test:c.o
-✔ [116/143] Built CM.Ext.CommonMark
-✔ [117/143] Built CM.PageIG:c.o
-✔ [118/143] Built CM.Contextual
-✔ [119/143] Built CM.LowerBound
-✔ [120/143] Built CM.MultiView
-✔ [121/143] Built CM.Nested
-✔ [122/143] Built CM.RecognizeIG
-✔ [123/143] Built spec
-✔ [124/143] Built CM.NestedStable
-✔ [125/143] Built CM.NestedInput
-✔ [126/143] Built CM.MultiFSM
-✔ [127/143] Built CM.MultiTag
-✔ [128/143] Built CM.NonMCFL
-✔ [129/143] Built CM.NestedRows
-✔ [130/143] Built CM.Conventional
-✔ [131/143] Built CM.NestedCounts
-✔ [132/143] Built CM.NestedOpen
-✔ [133/143] Built CM.Counted
-✔ [134/143] Built CM.FullParikh
-✔ [135/143] Built CM.NestedView
-✔ [136/143] Built CM.NestedFSM
-✔ [137/143] Built Main:c.o
-✔ [138/143] Built cm
-✔ [139/143] Built CM.NestedIG
-✔ [140/143] Built CM.LiteralIG
-✔ [141/143] Built CM.IndexedResults
-✔ [142/143] Built CM
+✔ [2/175] Built CM.Tables
+✔ [3/175] Built CM.Weight
+✔ [4/175] Built CM.Tables:c.o
+✔ [5/175] Built CM.MCFG
+✔ [6/175] Built CM.Counter
+✔ [7/175] Built CM.Base
+✔ [8/175] Built CM.Bound
+✔ [9/175] Built CM.Indexed
+✔ [10/175] Built CM.Base:c.o
+✔ [11/175] Built CM.Pumping
+✔ [12/175] Built CM.Tree
+✔ [13/175] Built CM.Whole.Dyck
+✔ [14/175] Built CM.Judgment
+✔ [15/175] Built CM.Linearization
+✔ [16/175] Built CM.TypeOne
+✔ [17/175] Built CM.Ext.Stack
+✔ [18/175] Built CM.Data
+✔ [19/175] Built CM.PEG
+✔ [20/175] Built CM.Ext.Class
+✔ [21/175] Built CM.Ext.Hom
+✔ [22/175] Built CM.MCProjection
+✔ [23/175] Built CM.Ext.Runtime
+✔ [24/175] Built CM.Judgment:c.o
+✔ [25/175] Built CM.Tree:c.o
+✔ [26/175] Built CM.Indexed:c.o
+✔ [27/175] Built CM.PEG:c.o
+✔ [28/175] Built CM.Notation
+✔ [29/175] Built CM.Ext.Attr
+✔ [30/175] Built CM.Whole.Direct
+✔ [31/175] Built CM.Whole.Code
+✔ [32/175] Built CM.IGSearch
+✔ [33/175] Built CM.Ext.Runtime:c.o
+✔ [34/175] Built CM.CFG
+✔ [35/175] Built CM.Ext.Look
+✔ [36/175] Built CM.Whole.Code:c.o
+✔ [37/175] Built CM.Ext.Priority
+✔ [38/175] Built CM.Html
+✔ [39/175] Built CM.Ext.Guard
+✔ [40/175] Built CM.Data:c.o
+✔ [41/175] Built CM.Whole.DyckGrammar
+✔ [42/175] Built CM.Ext.Priority:c.o
+✔ [43/175] Built CM.Ext.Look:c.o
+✔ [44/175] Built CM.PEGProof
+✔ [45/175] Built CM.PEGProof:c.o
+✔ [46/175] Built CM.Html:c.o
+✔ [47/175] Built CM.Ext.StackTest
+✔ [48/175] Built CM.Ext.PEG
+✔ [49/175] Built CM.Ext.Combined
+✔ [50/175] Built CM.Ext.Probe
+✔ [51/175] Built CM.Ext.PEG:c.o
+✔ [52/175] Built CM.Ext.Probe:c.o
+✔ [53/175] Built CM.Whole.Lossless
+✔ [54/175] Built CM.Ext.Lex
+✔ [55/175] Built CM.Ext.Language
+✔ [56/175] Built CM.Ext.Lex:c.o
+✔ [57/175] Built CM.Extensions
+✔ [58/175] Built CM.Whole.Filter
+✔ [59/175] Built CM.Ext.Boundary
+✔ [60/175] Built CM.Whole.Read
+✔ [61/175] Built CM.Lex
+✔ [62/175] Built CM.Whole.DirectFilter
+✔ [63/175] Built CM.Lex:c.o
+✔ [64/175] Built CM.LexProof
+✔ [65/175] Built CM.Inline
+✔ [66/175] Built CM.LexProof:c.o
+✔ [67/175] Built CM.Destination
+✔ [68/175] Built CM.Whole.DirectURL
+✔ [69/175] Built CM.Destination:c.o
+✔ [70/175] Built CM.Ext.Delim
+✔ [71/175] Built CM.InlineProof
+✔ [72/175] Built CM.Ext.Nearest
+✔ [73/175] Built CM.InlineProof:c.o
+✔ [74/175] Built CM.Ext.Body
+✔ [75/175] Built CM.Ext.DelimValid
+✔ [76/175] Built CM.Inline:c.o
+✔ [77/175] Built CM.Block
+✔ [78/175] Built CM.Parser
+✔ [79/175] Built CM.Parser:c.o
+✔ [80/175] Built CM.Fence
+✔ [81/175] Built CM.Stable
+✔ [82/175] Built CM.Whole.Pool
+✔ [83/175] Built CM.Ext.Dash
+✔ [84/175] Built CM.BlockProof
+✔ [85/175] Built CM.Intersection
+✔ [86/175] Built CM.FenceInput
+✔ [87/175] Built CM.Multi
+✔ [88/175] Built CM.Whole.Pool:c.o
+✔ [89/175] Built CM.BlockProof:c.o
+✔ [90/175] Built CM.SpanIG
+✔ [91/175] Built CM.Grammar
+✔ [92/175] Built CM.FenceView
+✔ [93/175] Built CM.PageRules
+✔ [94/175] Built CM.FencePump
+✔ [95/175] Built CM.Ext.Refs
+✔ [96/175] Built CM.Whole.Emphasis
+✔ [97/175] Built CM.ParagraphProgress
+✔ [98/175] Built CM.MarkerWeight
+✔ [99/175] Built CM.Whole.DyckDef
+✔ [100/175] Built CM.SplitWeight
+✔ [101/175] Built CM.Ext.Indent
+✔ [102/175] Built CM.Grammar:c.o
+✔ [103/175] Built CM.CFGIntersection
+✔ [104/175] Built CM.Block:c.o
+✔ [105/175] Built CM.Whole.DirectInline
+✔ [106/175] Built CM.LiteralProgress
+✔ [107/175] Built CM.PageRules:c.o
+✔ [108/175] Built CM.FenceGrammar
+✔ [109/175] Built CM.Nonsemi
+✔ [110/175] Built CM.DSL
+✔ [111/175] Built CM.PagePlan
+✔ [112/175] Built CM.Ext.RefsLook
+✔ [113/175] Built CM.SpanIG:c.o
+✔ [114/175] Built CM.DSL:c.o
+✔ [115/175] Built CM.PagePlan:c.o
+✔ [116/175] Built CM.Ext.Label
+✔ [117/175] Built CM.Whole.Opening
+✔ [118/175] Built CM.Whole.Trial
+✔ [119/175] Built CM.Trace
+✔ [120/175] Built CM.Whole.Triplicate
+✔ [121/175] Built CM.Trace:c.o
+✔ [122/175] Built CM.SpanProof
+✔ [123/175] Built CM.Consumption
+✔ [124/175] Built CM.Ext.Reference
+✔ [125/175] Built CM.MultiIG
+✔ [126/175] Built CM.PageIG
+✔ [127/175] Built CM.Ext.Tokens
+✔ [128/175] Built CM.ResolveProof
+✔ [129/175] Built Main
+✔ [130/175] Built Test
+✔ [131/175] Built CM.Whole.Priority
+✔ [132/175] Built CM.Whole.References
+✔ [133/175] Built CM.PageProof
+✔ [134/175] Built CM.DocumentIG
+✔ [135/175] Built Test:c.o
+✔ [136/175] Built CM.Ext.CommonMark
+✔ [137/175] Built CM.Contextual
+✔ [138/175] Built CM.PageIG:c.o
+✔ [139/175] Built CM.LowerBound
+✔ [140/175] Built CM.Whole.Deferred
+✔ [141/175] Built CM.MultiView
+✔ [142/175] Built spec
+✔ [143/175] Built CM.Nested
+✔ [144/175] Built CM.RecognizeIG
+✔ [145/175] Built CM.NestedInput
+✔ [146/175] Built CM.NestedStable
+✔ [147/175] Built CM.MultiFSM
+✔ [148/175] Built Main:c.o
+✔ [149/175] Built CM.NonMCFL
+✔ [150/175] Built CM.NestedRows
+✔ [151/175] Built CM.MultiTag
+✔ [152/175] Built CM.Conventional
+✔ [153/175] Built CM.NestedOpen
+✔ [154/175] Built CM.NestedCounts
+✔ [155/175] Built CM.Whole.Lower
+✔ [156/175] Built CM.NestedView
+✔ [157/175] Built CM.FullParikh
+✔ [158/175] Built cm
+✔ [159/175] Built CM.Whole.Slice
+✔ [160/175] Built CM.Counted
+✔ [161/175] Built CM.Whole.Graph
+✔ [162/175] Built CM.NestedFSM
+✔ [163/175] Built CM.Whole.Analysis
+✔ [164/175] Built CM.Whole.Restrict
+✔ [165/175] Built CM.Whole.DyckMCFL
+✔ [166/175] Built CM.NestedIG
+✔ [167/175] Built CM.LiteralIG
+✔ [168/175] Built CM.Whole.Obstruction
+✔ [169/175] Built CM.IndexedResults
+✔ [170/175] Built CM.Whole.SharedSlice
+✔ [171/175] Built CM.Whole.Sharing
+✔ [172/175] Built CM.Whole.DirectProof
+✔ [173/175] Built CM.Whole
+✔ [174/175] Built CM
 Build completed successfully.
 Indexed grammar tables | 243 block, 175 inline
 CommonMark 0.31.2 | 652/652 passed, 0 failed (exact HTML)
@@ -147,6 +179,13 @@ Checked productions | 24000 block, 19124 inline | 0 AST disagreements with attri
 10 regressions and 6000 fence triples passed
 Extension checks | 51 passed
 Observers | 12372 PEG checks, 7 HTML cases, 13 label/reference checks passed
+Control | 64 block modes and corruptions, 25 inline steps, 5 replay rejections passed
+Deferred references | 652 exact HTML and AST matches, 84 definitions, 110 queries, 90 inverted tables rejected, 11 extra cases
+Syntax graph | 652 expanded and 652 shared roundtrips, 1304 malformed tapes and 652 wrong ASTs rejected
+Reference slice | 23 balanced, 1000 unbalanced, depth 128, 4 outside template
+Direct links | 3375 independent triples, 2 matches, depth 128
+Emphasis | 1001 units on each side, 500 strong and 1 emphasis actions
+Syntax CLI | 5 positive triples, 4 malformed destinations, 2 input-preservation checks
 'CM.Language.language_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CM.Language.html_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CM.unambiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -319,28 +358,144 @@ Observers | 12372 PEG checks, 7 HTML cases, 13 label/reference checks passed
 'CM.ExtDelim.unmatched_intersect_iff' depends on axioms: [propext, Quot.sound]
 'CM.ExtDelim.scan_reduce_valid' depends on axioms: [propext, Quot.sound]
 'CM.IG.Program.refs_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axiom audit | 172 declarations passed
+'CM.unescape_literal' depends on axioms: [propext, Quot.sound]
+'CM.Whole.results' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.analysis_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.same_analysis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.mem_alphabet' depends on axioms: [propext, Quot.sound]
+'CM.Whole.project' depends on axioms: [propext, Quot.sound]
+'CM.Whole.encode_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.decode_encode' depends on axioms: [propext, Quot.sound]
+'CM.Whole.decode_iff' depends on axioms: [propext, Quot.sound]
+'CM.Whole.language_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.encoded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.total_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.not_mcfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.not_conventional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.template_iff' depends on axioms: [propext, Quot.sound]
+'CM.Whole.paragraph_iff' depends on axioms: [propext, Quot.sound]
+'CM.Whole.gate_iff' depends on axioms: [propext, Quot.sound]
+'CM.Whole.projection_indexed' depends on axioms: [propext, Quot.sound]
+'CM.Whole.projection_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.indexed_implies_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.restricted_implies_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.not_indexed_of_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.no_program_of_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.separation_of_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.refDef_eq' depends on axioms: [propext, Quot.sound]
+'CM.Whole.consumeDefs_eq' depends on axioms: [propext, Quot.sound]
+'CM.Whole.dyck_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.dyck_prefix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.output_doc' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Lower.Observer.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Lower.Observer.not_mcfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Lower.graph_not_conventional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Lower.graph_not_mcfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Lower.Observer.indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Lower.graph_not_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Fence.exact_query' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Exposure.filter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Exposure.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Exposure.indexed_implies_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Analysis.inline_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Analysis.build_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Analysis.derives_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Analysis.graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Analysis.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Triplicate.bindings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Triplicate.parse_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Triplicate.parse_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Triplicate.parse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.TripleGrammar.generates_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.TripleGrammar.arities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.TripleGrammar.conventional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.TripleGrammar.mcfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Priority.eligibility' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Priority.selected_iff' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Priority.replay_total' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Priority.Path.generates_iff' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Priority.replay_iff' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Priority.accepted_unique' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Priority.actual_inlines' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Priority.execute_iff' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Opening.offers_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Opening.opening_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Opening.profiles_count' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Opening.compile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Emphasis.language_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Emphasis.drive_spec' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Emphasis.replay_eq' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Emphasis.run_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Emphasis.scan_good' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Emphasis.inlines_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Emphasis.scan_fresh' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Emphasis.modulo_eq' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Emphasis.checked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Emphasis.checked_inlines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.References.walk_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.References.blocks_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.References.blocks_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Deferred.link_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Deferred.close_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Deferred.step_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Deferred.run_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Deferred.run_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Deferred.render_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Deferred.grammar_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Deferred.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Deferred.parses_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Deferred.witness_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Deferred.parse_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.SharedSlice.copy_only' depends on axioms: [propext, Quot.sound]
+'CM.Whole.SharedSlice.generates_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.SharedSlice.packed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.SharedSlice.indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.SharedSlice.restore_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.SharedSlice.image_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Sharing.unpack_pack' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Sharing.forest_cancel' depends on axioms: [propext, Quot.sound]
+'CM.Whole.Sharing.read_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Sharing.read_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Sharing.encoded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Sharing.renderTape_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Sharing.dictionary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Sharing.slice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Sharing.not_mcfl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Sharing.not_conventional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.both_not_indexed_of_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Triplicate.direct_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Direct.inlineTarget_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Direct.inline_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Direct.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Direct.probe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Direct.indexed_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Direct.pointer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Direct.selected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Direct.image_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Direct.indexed_implies_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CM.Whole.Direct.not_indexed_of_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit | 288 declarations passed
+✔ [63/100] Built CM.Multi:c.o
 ✔ [64/100] Built CM.Fence:c.o
-✔ [65/100] Built CM.IGSearch:c.o
-✔ [66/100] Built CM.Multi:c.o
-✔ [67/100] Built CM.Notation:c.o
-✔ [70/100] Built CM.CFG:c.o
-✔ [71/100] Built CM.FenceInput:c.o
-✔ [78/100] Built CM.TypeOne:c.o
-✔ [79/100] Built CM.FenceGrammar:c.o
+✔ [65/100] Built CM.CFG:c.o
+✔ [66/100] Built CM.Pumping:c.o
+✔ [67/100] Built CM.FenceGrammar:c.o
+✔ [72/100] Built CM.IGSearch:c.o
+✔ [74/100] Built CM.Notation:c.o
+✔ [77/100] Built CM.FenceView:c.o
 ✔ [80/100] Built CM.CFGIntersection:c.o
-✔ [81/100] Built CM.Stable:c.o
-✔ [82/100] Built CM.LowerBound:c.o
-✔ [83/100] Built CM.FencePump:c.o
-✔ [84/100] Built CM.LiteralIG:c.o
-✔ [90/100] Built CM.Intersection:c.o
-✔ [91/100] Built CM.Pumping:c.o
-✔ [92/100] Built CM.MultiView:c.o
-✔ [93/100] Built CM.FenceView:c.o
+✔ [81/100] Built CM.FenceInput:c.o
+✔ [82/100] Built CM.FencePump:c.o
+✔ [83/100] Built CM.Contextual:c.o
+✔ [84/100] Built CM.LowerBound:c.o
+✔ [85/100] Built CM.Intersection:c.o
+✔ [89/100] Built CM.MultiView:c.o
+✔ [90/100] Built CM.LiteralIG:c.o
+✔ [93/100] Built CM.Stable:c.o
 ✔ [94/100] Built CM.Nested:c.o
-✔ [95/100] Built CM.Contextual:c.o
-✔ [96/100] Built CM.MultiIG:c.o
-✔ [97/100] Built CM.NestedIG:c.o
+✔ [95/100] Built CM.TypeOne:c.o
+✔ [96/100] Built CM.NestedIG:c.o
+✔ [97/100] Built CM.MultiIG:c.o
 ✔ [98/100] Built test.IndexedCheck
 ✔ [99/100] Built test.IndexedCheck:c.o
 ✔ [100/100] Built indexed_checks

@@ -115,4 +115,21 @@ def unescape (s : String) : String := decode s.toList ""
   change decode [] "" = _
   rw [decode]
 
+
+/-- Ordinary text survives the backslash and character-reference pass. -/
+theorem unescape_literal (xs : Chars) (hslash : '\\' ∉ xs) (hamp : '&' ∉ xs) :
+    unescape (String.mk xs) = String.mk xs := by
+  suffices h : ∀ out : String, decode xs out = String.mk (out.toList ++ xs) from h ""
+  induction xs with
+  | nil => intro out; rw [decode]; cases out; simp
+  | cons c xs ih =>
+    intro out
+    simp only [List.mem_cons, not_or] at hslash hamp
+    rw [decode]
+    rw [ih hslash.2 hamp.2]
+    change String.mk ((out.toList ++ [c]) ++ xs) = _
+    simp
+    · exact fun _ _ h _ => hslash.1 h.symm
+    · exact fun h => hamp.1 h.symm
+
 end CM

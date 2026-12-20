@@ -6,3 +6,4 @@ import CM.IndexedResults
 import CM.IGSearch
 import CM.DocumentIG
 import CM.Ext.CommonMark
+import CM.Whole

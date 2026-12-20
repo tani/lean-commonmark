@@ -1,5 +1,6 @@
 import CM.Trace
 import CM.PageIG
+import CM.Whole.Pool
 import Lean.Data.Json
 
 open Lean
@@ -41,6 +42,13 @@ private def checked (src : String) : IO CM.Document := do
       | throw (IO.userError "indexed derivation or attribute replay failed")
   return doc
 
+/-- A JSON array of tagged letters. Source characters, AST characters
+and structural tags are disjoint even for control characters. -/
+private def letter : CM.Whole.Sym → Json
+  | .inl c => .str ("s:" ++ String.singleton c)
+  | .inr (.glyph c) => .str ("c:" ++ String.singleton c)
+  | .inr (.tag t) => .str ("t:" ++ ((reprStr t).splitOn ".").getLast!)
+
 def main (args : List String) : IO UInt32 := do
   let stdin ← IO.getStdin
   match args with
@@ -67,7 +75,12 @@ def main (args : List String) : IO UInt32 := do
     IO.println (repr cert)
     IO.println (repr (CM.PageIG.events cert))
     IO.println (repr doc)
+  | ["--syntax"] | ["--shared-syntax"] =>
+    let src ← readSource stdin
+    let w := if args == ["--shared-syntax"] then CM.Whole.Sharing.renderTape src
+             else CM.Whole.encode src.toList (CM.parse src)
+    IO.println (Json.arr (w.toArray.map letter)).compress
   | ["--ast"] => IO.println (repr (← checked (← readSource stdin)))
   | [] => IO.print (CM.Html.render (← checked (← readSource stdin)))
-  | _ => IO.eprintln "usage: cm [--ast | --trace | --rules | --jsonl | --attr-trace | --attr-rules] < input.md"; return 2
+  | _ => IO.eprintln "usage: cm [--ast | --syntax | --shared-syntax | --trace | --rules | --jsonl | --attr-trace | --attr-rules] < input.md"; return 2
   return 0

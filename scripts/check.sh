@@ -11,6 +11,10 @@ lake build
 lake env lean --run test/Regression.lean
 lake env lean --run test/ExtChecks.lean
 lake env lean --run test/ExtLexical.lean
+lake env lean --run test/WholeControl.lean
+lake env lean --run test/WholeDeferred.lean
+lake env lean --run test/Whole.lean
+python3 scripts/whole_cli.py
 python3 scripts/audit.py
 lake build indexed_checks
 python3 scripts/indexed_checks.py --exe .lake/build/bin/indexed_checks

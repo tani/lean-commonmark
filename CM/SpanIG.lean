@@ -194,7 +194,7 @@ private def atomCert : Kind → List Tok → Cert
 
 /-- Lexical and synthesized-attribute actions for atom alternatives. The
 reserved punctuation retains its identity in the finite projection. -/
-private def perform : Kind → State → Option State
+def perform : Kind → State → Option State
   | .escape => escapeRule
   | .entity => entityRule
   | .code => codeRule
@@ -229,7 +229,7 @@ def actions (cert : Cert) : List (Kind × Nat) :=
     | .push .. => (n, ks)) (0,[])).2
 
 /-- A selected action may fire only if all earlier alternatives declined. -/
-private def fireSelected (s : State) (chosen : Kind) : List Kind → Option State
+def fireSelected (s : State) (chosen : Kind) : List Kind → Option State
   | [] => none
   | k :: ks =>
     if k = chosen then perform chosen s
@@ -237,7 +237,7 @@ private def fireSelected (s : State) (chosen : Kind) : List Kind → Option Stat
 
 /-- Interpret the action and length of each atom on the original tape.
 Lengths prevent unprojected spellings from changing the segmentation. -/
-private def replay : List (Kind × Nat) → State → Option State
+def replay : List (Kind × Nat) → State → Option State
   | [], s => if s.rest.isEmpty then some s else none
   | (k,n) :: ks, s => do
     let t ← fireSelected s k priority
