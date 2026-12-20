@@ -1,0 +1,10 @@
+.lake/
+*.olean
+*.ilean
+node_modules/
+__pycache__/
+.ruff_cache/
+
+.clean/
+.codex/
+CommonMark-*.zip

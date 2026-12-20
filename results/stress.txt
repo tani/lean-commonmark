@@ -1,0 +1,3 @@
+block 4989 {'both': 4947, 'c_only': 12, 'js_only': 29, 'neither_agree': 0, 'all_differ': 1}
+inline 9000 {'both': 7841, 'c_only': 378, 'js_only': 773, 'neither_agree': 0, 'all_differ': 8}
+lexical 8000 {'both': 7876, 'c_only': 74, 'js_only': 50, 'neither_agree': 0, 'all_differ': 0}

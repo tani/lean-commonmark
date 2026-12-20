@@ -1,0 +1,3 @@
+Indexed grammar tables | 243 block, 175 inline
+CommonMark 0.31.2 | 652/652 passed, 0 failed (exact HTML)
+Checked productions | 24000 block, 19124 inline | 0 AST disagreements with attribute grammar

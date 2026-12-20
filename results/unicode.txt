@@ -1,0 +1,3 @@
+Build completed successfully.
+Lean validated 1,112,064 Unicode scalars and every named character reference.
+17 Zs, 8617 P/S, 1530 folds, 2125 names

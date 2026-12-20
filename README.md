@@ -1,0 +1,119 @@
+# CommonMark と Indexed Grammar を Lean で検証する
+
+**Lean 4.19.0 / CommonMark 0.31.2 / 公式例 652件中652件が HTML 完全一致**
+
+[研究ノート](CommonMark-Indexed.md) に定義・証明・実験をまとめた。まず [分離定理](CM/IndexedResults.lean) と [8規則、9規則の純粋な文法](CM/LiteralIG.lean) を読むと、どの言語を証明対象にしたかが分かる。前版の CFG・Type-1 の証明と [前版の研究ノート](CommonMark-Grammar.md) も収録した。
+
+- 入れ子リストにおける木クエリの正則制限は、元の文字を数えた Parikh 像が非半線形で、MCFL に属さない。これを正確に生成する8規則の Aho 型 IG を定義した。
+- フェンスの候補行を任意個許す場合にも、9規則の IG と MCFL の分離を示した。チルダの出現位置を区別することが非半線形性にどう影響するかを証明した。
+- どちらの木クエリでも、正則制限を外した逆像について非 MCFL 性を証明した。全 Markdown 文字列の適格性は自明である。
+- 全文書には2個の有限 IG と選択規則・属性評価を組み合わせる。ブロック、インラインともに規則列を検査し、失敗時はエラーを返す。純粋な IG 単独で全文書の標準解釈を定めたという主張はしない。
+
+## 再現
+
+Lean と付属の Lake 以外の Lean パッケージは不要。フル検査は Python 3 と SHA-256 コマンドも使う。比較用の C、JS 実装は公式試験に不要。
+
+```sh
+lake build
+lake exe spec
+sh scripts/check.sh
+```
+
+[検査スクリプト](scripts/check.sh) は同梱した公式 JSON の SHA-256、ビルド、652例、回帰試験、公理の表示、IG の正負の試験、AST の比較、インライン試験、実行ファイルを介した HTML 再検証を行う。[クリーンビルドの記録](results/clean-build.txt) と [公理の一覧](results/axioms.txt) を参照。例ごとの HTML のハッシュは [spec-details.jsonl](results/spec-details.jsonl) にある。次のコマンドで同じ形式を出力できる。
+
+```sh
+python3 scripts/spec_details.py > my-results.jsonl
+cmp my-results.jsonl results/spec-details.jsonl
+```
+
+`Test.lean` は全652件の連番と出力を検査する。比較用に前版の `CM.parse` も走らせるが、その結果は HTML の作成には使わない。`spec_details.py` は番号や期待値を渡さず、Markdown のみを `cm --jsonl` に送る。
+
+## コマンドライン
+
+```sh
+printf '%s\n' '+ + ~~~' '    x' '    y' | .lake/build/bin/cm --ast
+printf '%s\n' '~~~~' '~~~' 'x' | .lake/build/bin/cm --trace
+printf '%s\n' '> *Check* [this][r]' '' '[r]: /url' | .lake/build/bin/cm
+```
+
+| オプション | 内容 |
+|---|---|
+| なし | 標準入力を HTML に変換する |
+| `--ast` | 参照解決後の木を Lean の `Repr` 形式で出力する |
+| `--rules` | ブロックとインラインの有限 IG の全規則を出力する |
+| `--trace` | 規則適用数、ブロックの終端列・導出証明書・イベント列、最終 AST を出力する |
+| `--jsonl` | 行ごとに JSON 文字列を読み、HTML を JSON 文字列で返す |
+| `--attr-trace`、`--attr-rules` | 比較対象である前版の属性文法を観察する |
+
+出力は公式例に合わせて生 HTML を保持する。信頼できない入力をブラウザに表示するときは、表示側で HTML をサニタイズする。
+
+## Lean からの実行例
+
+```lean
+import CM
+
+open CM
+def sampleWord := "+ + ~~~\n    x\n    y\n"
+
+#eval (PageIG.parse sampleWord).map Html.render
+#eval (NestedIG.literal.search 14 sampleWord.toList).isSome
+#eval (NestedIG.literal.search 13 sampleWord.toList).isSome
+#eval (MultiIG.parse "~~~~\n~~~\nx\n".toList).isSome
+#eval (MultiIG.parse "~~~\n~~~\nx\n".toList).isSome
+#check IG.Grammar.check_iff
+#check IG.Grammar.search_bounded_iff
+#check Nested.separation
+#check Multi.separation
+#check PageIG.certified
+```
+
+このコードは [Examples.lean](test/Examples.lean) で実行できる。探索と認識の例は順に `true`、`false`、`true`、`false` となる。汎用探索は規則数を上限にした深さ優先探索で、失敗はその上限内での結論である。公式試験には文字列を手掛かりに候補を選ぶ専用の探索と、同じ IG 証明書検査器を使う。
+
+## ソースの案内
+
+| 対象 | ファイル |
+|---|---|
+| Aho の規則、帰納的定義、検査器、有界探索、表面構文 | [Indexed](CM/Indexed.lean)・[IGSearch](CM/IGSearch.lean)・[Notation](CM/Notation.lean) |
+| 入れ子リストの木クエリと純粋な文法 | [Nested](CM/Nested.lean)・[NestedView](CM/NestedView.lean)・[NestedIG](CM/NestedIG.lean)・[NestedFSM](CM/NestedFSM.lean) |
+| 半線形性と全文字への持ち上げ | [Nonsemi](CM/Nonsemi.lean)・[NestedCounts](CM/NestedCounts.lean)・[FullParikh](CM/FullParikh.lean) |
+| 複数の閉じ候補、変換器、純粋な文法 | [MultiView](CM/MultiView.lean)・[MultiTag](CM/MultiTag.lean)・[Counted](CM/Counted.lean)・[MultiIG](CM/MultiIG.lean)・[RecognizeIG](CM/RecognizeIG.lean) |
+| MCFG と下界 | [MCFG](CM/MCFG.lean)・[Linearization](CM/Linearization.lean)・[Bound](CM/Bound.lean)・[MCProjection](CM/MCProjection.lean)・[NonMCFL](CM/NonMCFL.lean) |
+| 文書全体の推論規則 | [DocumentIG](CM/DocumentIG.lean)・[ResolveProof](CM/ResolveProof.lean) |
+| ブロック243規則と導出 | [PageRules](CM/PageRules.lean)・[PagePlan](CM/PagePlan.lean)・[PageIG](CM/PageIG.lean)・[PageProof](CM/PageProof.lean) |
+| インライン175規則と導出 | [SpanIG](CM/SpanIG.lean)・[SpanProof](CM/SpanProof.lean) |
+| 共用の属性計算と出力 | [Block](CM/Block.lean)・[Inline](CM/Inline.lean)・[Lex](CM/Lex.lean)・[Tree](CM/Tree.lean)・[Html](CM/Html.lean) |
+
+`PageIG.derives_iff` はこのプロジェクトで定義した順序付きの文書導出と実行結果の同値を述べる。導出時には元の文字列を属性として保持する。全文書の IG は曖昧性を許す。純粋な規則で通る別の分割が属性評価で棄却されることも [負のテスト](test/IndexedCheck.lean) で確認する。任意入力での導出成功、前版との全域での一致、自然言語仕様との同値は未証明である。
+
+## 追加試験
+
+次の比較でのみ Node.js の commonmark 0.31.2 と C 版 cmark 0.31.1 を使用する。`scripts/stress.py` の引数は手元の cmark 共有ライブラリである。Linux で実行した。Python による追加試験は CPython 3.12 を使用した。
+
+```sh
+d=$(mktemp -d)
+npm install --prefix "$d" --ignore-scripts --no-audit --no-fund commonmark@0.31.2
+export NODE_PATH="$d/node_modules"
+node scripts/differential.cjs
+python3 scripts/stress.py /path/to/libcmark.so --all > differences.jsonl
+```
+
+- [構成的に生成した1,843件](results/differential.txt) は commonmark.js との比較で全件一致した。開発中に差を確認し、引用の中断規則と自動リンクの扱いを調整した。独立なホールドアウトとはみなさない。
+- [疑似乱数による21,989件](results/stress.txt) は重複しうる。C と JS が一致した20,664件ではすべて Lean も一致した。残りは C のみと一致が464件、JS のみと一致が852件、[三者が異なる例](results/three-distinct.jsonl) が9件だった。[全差分](results/differences.jsonl) は入力を含む。C と JS のどちらかを常に正解とする評価ではない。
+- [文字表検査](results/unicode.txt) は Unicode 15.1.0 の `UnicodeData.txt` と `CaseFolding.txt` を同じディレクトリに置いて `python3 scripts/tables.py /path/to/ucd --check` で再実行できる。標準ビルドに Unicode データファイルは不要。
+
+## 出典と再配布
+
+- John MacFarlane, [CommonMark Spec 0.31.2](https://spec.commonmark.org/0.31.2/), 2024-01-28。公式例は [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) に従い無変更で同梱。[元のライセンス](licenses/CommonMark.txt)。
+- [Unicode 15.1.0](https://www.unicode.org/Public/15.1.0/ucd/) 由来の文字クラスとケースフォールドは [Unicode ライセンス](licenses/Unicode.txt) を参照。
+- CPython の HTML5 名前付き文字参照表は [Python ライセンス](licenses/Python.txt) を参照。変換手順とデータの照合値は [生成スクリプト](scripts/tables.py) に収録。
+- 比較対象の [cmark](https://github.com/commonmark/cmark) と [commonmark.js](https://github.com/commonmark/commonmark.js) は本体には含めていない。
+
+## License
+
+SPDX-License-Identifier: GPL-3.0-or-later
+
+You may redistribute and modify the original code, proofs, scripts, and documentation in this project under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License or (at your option) any later version.
+
+This project is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY, including the implied warranties of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE) for the full terms.
+
+Third-party materials retain their respective licenses. These include the [CommonMark examples](licenses/CommonMark.txt), [Unicode data](licenses/Unicode.txt), and [Python character references](licenses/Python.txt).

@@ -1,0 +1,10 @@
+Unique inputs excluding spec.json {'blank': 231, 'heading': 568, 'setext': 605, 'lazy': 1331, 'tab': 484, 'block-fence': 2304, 'span': 576, 'reference': 132, 'raw': 264, 'deep': 24, 'nul': 1, 'mixed': 1195}
+NestedIG | 2160 comparisons of literal grammar with indexed tree query, 20 search boundaries
+MultiIG certificates | 800 accepted, 1200 out-of-language and 400 corrupt rejected
+SpanIG | 7 legal alternate splits rejected at replay, canonical splits accepted
+SpanIG | 10 wrong choices with identical projections rejected at replay
+PageIG | 96 forced row assignments checked against width inequalities
+PageIG | 8 legal alternate page splits rejected, canonical splits accepted
+PageIG vs CM.parse | 7715/7715 ASTs equal, 0 rejected, 0 different
+passed 7269 inline tests
+cm --jsonl | 652/652 exact HTML strings

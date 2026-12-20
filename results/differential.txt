@@ -1,0 +1,11 @@
+containers: 560/560
+siblings: 120/120
+fences: 48/48
+html: 63/63
+emphasis: 576/576
+spans: 125/125
+references: 76/76
+brackets: 216/216
+targets: 35/35
+line endings: 24/24
+Exact matches with commonmark.js 0.31.2: 1843/1843

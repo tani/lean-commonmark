@@ -1,0 +1,23 @@
+some "<ul>\n<li>\n<ul>\n<li>\n<pre><code>x\ny\n</code></pre>\n</li>\n</ul>\n</li>\n</ul>\n"
+true
+false
+true
+false
+CM.IG.Grammar.check_iff {N F T : Type} (g : IG.Grammar N F T) [DecidableEq N] [DecidableEq F] [DecidableEq T]
+  (w : List T) : (∃ cert, g.check cert w = true) ↔ g.Generates w
+CM.IG.Grammar.search_bounded_iff {N F T : Type} [DecidableEq N] [DecidableEq F] [DecidableEq T] (g : IG.Grammar N F T)
+  (fuel : Nat) (w : List T) : (g.search fuel w).isSome = true ↔ ∃ cert, cert.length ≤ fuel ∧ g.check cert w = true
+CM.Nested.separation :
+  (∀ (w : List Char), NestedIG.literal.Generates w ↔ Nested.Query w ∧ Nested.Shape w) ∧
+    ¬Parikh.Semilinear (Parikh.Image NestedIG.literal.Generates) ∧
+      ¬Multi.MCFL NestedIG.literal.Generates ∧
+        ¬Multi.Conventional NestedIG.literal.Generates ∧ ¬Multi.Conventional Nested.Query
+CM.Multi.separation :
+  (∀ (w : List Char),
+      IG.Grammar.Generates MultiIG.literal w ↔ Multi.Observed w ∧ ∃ n ms, w = Multi.source n ms ∧ 3 ≤ n) ∧
+    (∀ (v : List Char), IG.Grammar.Generates MultiIG.tagged v ↔ ∃ w, Multi.Observed w ∧ Multi.FSM.Transduces w v) ∧
+      ¬Multi.Semilinear Multi.Image ∧
+        ¬Multi.Semilinear (Multi.FSM.Counted Multi.Observed) ∧
+          ¬Multi.MCFL (IG.Grammar.Generates MultiIG.literal) ∧ ¬Multi.Conventional Multi.Observed
+CM.PageIG.certified (s : String) :
+  Option { d // PageIG.Derives s d ∧ PageIG.grammar.Generates (PageIG.tape (PageIG.source s)) }

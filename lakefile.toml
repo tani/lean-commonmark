@@ -1,0 +1,18 @@
+name = "commonmark"
+version = "0.2.0"
+defaultTargets = ["CM", "cm", "spec"]
+
+[[lean_lib]]
+name = "CM"
+
+[[lean_exe]]
+name = "cm"
+root = "Main"
+
+[[lean_exe]]
+name = "spec"
+root = "Test"
+
+[[lean_exe]]
+name = "indexed_checks"
+root = "test.IndexedCheck"
