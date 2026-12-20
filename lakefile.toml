@@ -24,3 +24,7 @@ root = "SurfaceMain"
 [[lean_exe]]
 name = "cmsync"
 root = "SyncMain"
+
+[[lean_exe]]
+name = "transducer_bench"
+root = "test.TransducerBench"

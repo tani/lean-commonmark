@@ -10,6 +10,7 @@ fi
 # on small build hosts. Lake reuses it in the complete build below.
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 lake build CM.SpanProof
+lake build CM.Transducer.DSL.Export
 lake build
 .lake/build/bin/spec
 lake env lean --run test/Regression.lean
@@ -29,6 +30,7 @@ lake env lean --run test/Sync.lean
 lake env lean --run test/Choices.lean
 lake env lean --run test/Meet.lean
 lake env lean --run test/Transducer.lean
+lake env lean test/DSL.lean
 python3 scripts/sync_cli.py
 python3 scripts/audit.py
 lake build indexed_checks

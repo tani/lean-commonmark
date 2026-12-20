@@ -1,4 +1,5 @@
 import CM.Transducer.Literal
+import CM.Transducer.CommonMark
 
 /-!
 # CommonMark as a total attributed transduction
@@ -9,10 +10,19 @@ output tests give restrictions on any proposed implementation model.
 namespace CM.Transducer
 open Whole.Lower
 
-def run (xs : Chars) : Surface.Document := Surface.parse (String.mk xs)
+def run (xs : Chars) : Surface.Document := execute (String.mk xs)
 
 theorem correct (xs : Chars) : Translate xs (run xs) :=
-  (translate_iff ..).mpr rfl
+  (translate_iff ..).mpr (execute_eq _).symm
+
+theorem grammar_iff (xs : Chars) (d : Surface.Document) :
+    Translate xs d ↔ grammar.denote (String.mk xs) = d := by
+  rw [grammar_eq, translate_iff]
+
+theorem grammar_semantics (xs : Chars) :
+    Surface.interpret (grammar.denote (String.mk xs)) = CM.parse (String.mk xs) ∧
+    Html.render (Surface.interpret (grammar.denote (String.mk xs))) = CM.toHtml (String.mk xs) :=
+  semantics ((grammar_iff xs _).mpr rfl)
 
 theorem unique (xs : Chars) :
     ∃ d, Translate xs d ∧ ∀ e, Translate xs e → e = d :=

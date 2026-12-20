@@ -4,6 +4,12 @@ Lean 4.19.0 · CommonMark 0.31.2 · GPL-3.0-or-later
 
 原文から参照解決前の構文木と順序付き定義表を生成する属性付き変換文法です。任意の入力で出力が一意に存在し、参照解決後の木と HTML が現行パーサーに一致することを Lean で証明しています。公式例は **652/652 件で HTML が完全一致**しました。
 
+## 型付き DSL
+
+[型付き変換文法](docs/TransducerDSL.md) は [文書規則](CM/Transducer/CommonMark.lean) と [閉じた下位規則列](CM/Transducer/CommonMark.td) の二層からなります。既存の構文解析器から生成した下位規則列は `dispatch`、`step`、`resolve` の本体も含み、任意の Lean 関数を呼ぶ命令を持ちません。Lean カーネルが再構築した定義を検査します。
+
+[同値性定理](results/dsl-statements.txt) · [回帰試験](results/dsl-check.txt) · [構文解析の測定値](results/dsl-benchmark.csv)
+
 ## 実行
 
 ```sh

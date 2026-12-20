@@ -685,3 +685,18 @@ import CM
 #print axioms CM.Transducer.parse_iff
 #print axioms CM.Transducer.code_lower
 #print axioms CM.Transducer.inverse_bounds
+
+#print axioms CM.Transducer.dispatch_eq
+#print axioms CM.Transducer.step_eq
+#print axioms CM.Transducer.resolve_eq
+#print axioms CM.Transducer.compiled_eq
+#print axioms CM.Transducer.Entry.CM.normalize.correct
+#print axioms CM.Transducer.Entry.CM.Whole.References.extract.correct
+#print axioms CM.Transducer.Entry.CM.Surface.presence.correct
+#print axioms CM.Transducer.Entry.CM.Surface.tree.correct
+#print axioms CM.Transducer.grammar_compiled
+#print axioms CM.Transducer.grammar_eq
+#print axioms CM.Transducer.native_eq
+#print axioms CM.Transducer.execute_eq
+#print axioms CM.Transducer.grammar_iff
+#print axioms CM.Transducer.grammar_semantics

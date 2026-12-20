@@ -1,0 +1,16 @@
+CM.Transducer.dispatch_eq : Generated.CM.Whole.References.dispatch = Whole.References.dispatch
+CM.Transducer.step_eq : Generated.CM.Whole.Deferred.step = Whole.Deferred.step
+CM.Transducer.resolve_eq : Generated.CM.Surface.Pending.resolve = Surface.Pending.resolve
+CM.Transducer.compiled_eq : Generated.CM.Surface.parse = Surface.parse
+CM.Transducer.Entry.CM.normalize.correct : Entry.CM.normalize = normalize
+CM.Transducer.Entry.CM.Whole.References.extract.correct : Entry.CM.Whole.References.extract = Whole.References.extract
+CM.Transducer.Entry.CM.Surface.presence.correct : Entry.CM.Surface.presence = Surface.presence
+CM.Transducer.Entry.CM.Surface.tree.correct : Entry.CM.Surface.tree = Surface.tree
+CM.Transducer.grammar_compiled : grammar.denote = Generated.CM.Surface.parse
+CM.Transducer.grammar_eq : grammar.denote = Surface.parse
+CM.Transducer.native_eq (s : String) : execute s = grammar.denote s
+CM.Transducer.execute_eq (s : String) : execute s = Surface.parse s
+CM.Transducer.grammar_iff (xs : Chars) (d : Surface.Document) : Translate xs d ↔ grammar.denote { data := xs } = d
+CM.Transducer.grammar_semantics (xs : Chars) :
+  Surface.interpret (grammar.denote { data := xs }) = parse { data := xs } ∧
+    Html.render (Surface.interpret (grammar.denote { data := xs })) = toHtml { data := xs }

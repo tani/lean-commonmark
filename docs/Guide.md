@@ -12,7 +12,9 @@ lake exe spec
 sh scripts/check.sh
 ```
 
-[検査スクリプト](../scripts/check.sh) は同梱した公式 JSON の SHA-256、ビルド、652例、回帰試験、拡張の正負例、字句境界、全文書の符号化、2種類のコピーの帰着例、構文注釈と位置、19,608通りの操作列、同期注釈と直接復号、注釈の改変と二文字のコード本文、672宣言の依存公理、IG の正負例、AST の比較、インライン、実行ファイルを介した HTML 再検証を扱う。[前版のクリーンビルドの記録](../results/history/clean-build.txt) と [公理の一覧](../results/axioms.txt) を参照。例ごとの HTML のハッシュは [spec-details.jsonl](../results/spec-details.jsonl) にある。次のコマンドで同じ形式を出力できる。
+[型付き変換文法](TransducerDSL.md) の下位規則は `lake env lean scripts/show_transducer.lean` で確認できる。構文解析の比較測定は `lake exe transducer_bench` で行う。
+
+[検査スクリプト](../scripts/check.sh) は同梱した公式 JSON の SHA-256、ビルド、652例、回帰試験、拡張の正負例、字句境界、全文書の符号化、2種類のコピーの帰着例、構文注釈と位置、19,608通りの操作列、同期注釈と直接復号、注釈の改変と二文字のコード本文、686宣言の依存公理、IG の正負例、AST の比較、インライン、実行ファイルを介した HTML 再検証を扱う。[前版のクリーンビルドの記録](../results/history/clean-build.txt) と [公理の一覧](../results/axioms.txt) を参照。例ごとの HTML のハッシュは [spec-details.jsonl](../results/spec-details.jsonl) にある。次のコマンドで同じ形式を出力できる。
 
 ```sh
 python3 scripts/spec_details.py > my-results.jsonl
