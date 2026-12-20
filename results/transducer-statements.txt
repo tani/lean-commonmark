@@ -1,0 +1,61 @@
+CM.Transducer.Literal.raw_exact (xs : Chars) : Meet.Binary.rawTest.run xs = true ↔ Literal.domain xs
+CM.Transducer.Literal.check_iff (z : List Literal.Act) :
+  Literal.check.run z = true ↔ z = Literal.trace (List.filterMap id z) ∧ Literal.domain (List.filterMap id z)
+CM.Transducer.Literal.written {u : Chars} (h : Meet.Binary.binary u) :
+  List.flatMap Literal.write (Literal.trace (Meet.Binary.raw u)) = Sync.TreeCodec.encode (Meet.Binary.doc u)
+CM.Transducer.Literal.exact (xs : Chars) (ys : Sync.TreeCodec.Tape) :
+  Runs Literal.ports (fun z => Literal.check.run z = true) xs ys ↔ Literal.domain xs ∧ Output xs ys
+CM.Transducer.Literal.indexed :
+  ∃ N F g, ∀ (xs : Chars) (ys : List Sync.TreeCodec.Symbol), g.Translates xs ys ↔ Literal.domain xs ∧ Output xs ys
+CM.Transducer.output_iff (xs : Chars) (ys : Sync.TreeCodec.Tape) :
+  Output xs ys ↔ Sync.TreeCodec.encode (Surface.parse { data := xs }) = ys
+CM.Transducer.forget_exact {A : Type} (p : Ports A Sync.TreeCodec.Symbol) (L : IG.Lang A) (e : Runs p L = Output) :
+  Runs (forget p) L = StructureOut
+CM.Transducer.output_separation {A : Type} (p : Ports A Sync.TreeCodec.Symbol) (L : IG.Lang A) (e : Runs p L = Output) :
+  ¬IG.Indexed L ∧ ¬Whole.Lower.MCFL L
+CM.Transducer.no_output_machine {A N F : Type} (g : IndexedMachine N F A Sync.TreeCodec.Symbol) : g.Translates ≠ Output
+CM.Transducer.walk_sound {src : BlockGrammar.Source} {i : BlockGrammar.Input} {d n : Nat}
+  {c u : Whole.References.Progress} (h : Walk src i d n c u) : Whole.References.walk src i d n c = u
+CM.Transducer.walk_complete (src : BlockGrammar.Source) (i : BlockGrammar.Input) (d n : Nat)
+  (c : Whole.References.Progress) : Walk src i d n c (Whole.References.walk src i d n c)
+CM.Transducer.blocks_out (s : String) (bs : List Block) (ds : Whole.References.Tape) :
+  BlocksOut s bs ds ↔ Whole.References.extract s = (bs, ds)
+CM.Transducer.scan_iff (m : Whole.Deferred.Presence) (n : Nat) (s u : Whole.Deferred.Plan) :
+  Scan m n s u ↔ (Whole.Deferred.run m n s).fst = u
+CM.Transducer.emit_iff (cs : List Whole.Deferred.Action) (st : Surface.Pending.Stack) :
+  Emit cs st ↔ Surface.Pending.execute cs = st
+CM.Transducer.leaves_iff (m : Whole.Deferred.Presence) (s : String) (xs : List Surface.Inline) :
+  Leaves m s xs ↔ Surface.inlines m s = xs
+CM.Transducer.build_iff (env : Whole.Deferred.Presence) (b : Block) (t : Surface.Tree) :
+  Build env b t ↔ Surface.tree env b = t
+CM.Transducer.translate_iff (xs : Chars) (d : Surface.Document) : Translate xs d ↔ Surface.parse { data := xs } = d
+CM.Transducer.total (xs : Chars) : ∃ d, Translate xs d
+CM.Transducer.functional {xs : Chars} {d e : Surface.Document} (h : Translate xs d) (k : Translate xs e) : d = e
+CM.Transducer.semantics {xs : Chars} {d : Surface.Document} (h : Translate xs d) :
+  Surface.interpret d = parse { data := xs } ∧ Html.render (Surface.interpret d) = toHtml { data := xs }
+CM.Transducer.pull_run {A B Q : Type} (emit : A → List B) (o : Whole.Lower.Observer B Q) (z : List A) :
+  (pull emit o).run z = o.run (List.flatMap emit z)
+CM.Transducer.slice_iff {A B Q : Type} (p : Ports A B) (L : IG.Lang A) (o : Whole.Lower.Observer B Q) (xs : Chars) :
+  (pull p.output o).slice p.input L xs ↔ inverse (Runs p L) o xs
+CM.Transducer.inverse_indexed {A B Q : Type} (p : Ports A B) {L : IG.Lang A} (h : IG.Indexed L)
+  (o : Whole.Lower.Observer B Q) : IG.Indexed (inverse (Runs p L) o)
+CM.Transducer.structure_iff (xs : Chars) (es : List Surface.Edge) :
+  StructureOut xs es ↔ Surface.outline (Surface.parse { data := xs }).trees = es
+CM.Transducer.allowed_iff (es : List Surface.Edge) : allowed.accept (allowed.run es) ↔ es.all Surface.permitted = true
+CM.Transducer.singleCode_iff (es : List Surface.Edge) :
+  singleCode.accept (singleCode.run es) ↔ es = Surface.surround Surface.Kind.codeBlock
+CM.Transducer.observe_iff {Q : Type} (o : Whole.Lower.Observer Surface.Edge Q) (xs : Chars) :
+  inverse StructureOut o xs ↔ o.accept (o.run (Surface.outline (Surface.parse { data := xs }).trees))
+CM.Transducer.emphasis : ¬IG.Indexed (inverse StructureOut allowed)
+CM.Transducer.fence (n : Nat) (ms : List Nat) (hn : 3 ≤ n) :
+  inverse StructureOut singleCode (Multi.source n ms) ↔ ∀ (m : Nat), m ∈ ms → m < n
+CM.Transducer.separation {A : Type} (p : Ports A Surface.Edge) (L : IG.Lang A) (eq : Runs p L = StructureOut) :
+  ¬IG.Indexed L ∧ ¬Whole.Lower.MCFL L
+CM.Transducer.no_indexed {A N F : Type} (g : IndexedMachine N F A Surface.Edge) : g.Translates ≠ StructureOut
+CM.Transducer.correct (xs : Chars) : Translate xs (run xs)
+CM.Transducer.unique (xs : Chars) : ∃ d, Translate xs d ∧ ∀ (e : Surface.Document), Translate xs e → e = d
+CM.Transducer.parse_iff (xs : Chars) (t : Document) :
+  (∃ d, Translate xs d ∧ Surface.interpret d = t) ↔ Parses { data := xs } t
+CM.Transducer.code_lower : ¬Whole.Lower.MCFL (inverse StructureOut singleCode)
+CM.Transducer.inverse_bounds :
+  ¬IG.Indexed (inverse StructureOut allowed) ∧ ¬Whole.Lower.MCFL (inverse StructureOut singleCode)

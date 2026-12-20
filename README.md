@@ -2,6 +2,16 @@
 
 **Lean 4.19.0 / CommonMark 0.31.2 / 公式例 652件中652件が HTML 完全一致**
 
+## CommonMark の変換文法
+
+[研究ノート](CommonMark-Transducer.md)・[主要定理](CM/Transducer.lean)・[定理の型](results/transducer-statements.txt)・[試験記録](results/transducer-check.txt)
+
+原文から参照解決前の木列と順序付き定義表を生成する。[属性付き変換規則](CM/Transducer/Syntax.lean) の全域性、機能性、現行パーサーとの同値性を Lean で証明した。
+
+- [操作列による変換](CM/Transducer/Trace.lean) では各操作が原文を高々1文字読み、有限の出力列を書く。木の構造だけを要求しても、操作列の言語は IL と MCFL のどちらにも属さない。[木の完全な符号](CM/Transducer/Output.lean) にも同じ下界が成り立つ。
+- [二文字のコード本文](CM/Transducer/Literal.lean) では、文字の切り替わり回数に制限を置かず、正則な操作列で構文木を出力できる。
+- 全文書の属性付き規則では無界のデータと既存の優先順位付き遷移を使う。下界は単一の操作列言語を二つの準同型で読むモデルに対する結果である。
+
 ## 正準注釈の交差表現
 
 [研究ノート](CommonMark-Meet.md)・[主要定理](CM/Meet.lean)・[Lean が検査した型](results/meet-statements.txt)・[試験記録](results/meet-check.txt)
@@ -33,7 +43,7 @@ lake exe spec
 sh scripts/check.sh
 ```
 
-[検査スクリプト](scripts/check.sh) は同梱した公式 JSON の SHA-256、ビルド、652例、回帰試験、拡張の正負例、字句境界、全文書の符号化、2種類のコピーの帰着例、構文注釈と位置、19,608通りの操作列、同期注釈と直接復号、注釈の改変と二文字のコード本文、636宣言の依存公理、IG の正負例、AST の比較、インライン、実行ファイルを介した HTML 再検証を扱う。[前版のクリーンビルドの記録](results/clean-build.txt) と [公理の一覧](results/axioms.txt) を参照。例ごとの HTML のハッシュは [spec-details.jsonl](results/spec-details.jsonl) にある。次のコマンドで同じ形式を出力できる。
+[検査スクリプト](scripts/check.sh) は同梱した公式 JSON の SHA-256、ビルド、652例、回帰試験、拡張の正負例、字句境界、全文書の符号化、2種類のコピーの帰着例、構文注釈と位置、19,608通りの操作列、同期注釈と直接復号、注釈の改変と二文字のコード本文、672宣言の依存公理、IG の正負例、AST の比較、インライン、実行ファイルを介した HTML 再検証を扱う。[前版のクリーンビルドの記録](results/clean-build.txt) と [公理の一覧](results/axioms.txt) を参照。例ごとの HTML のハッシュは [spec-details.jsonl](results/spec-details.jsonl) にある。次のコマンドで同じ形式を出力できる。
 
 ```sh
 python3 scripts/spec_details.py > my-results.jsonl

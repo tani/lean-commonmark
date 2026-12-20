@@ -28,6 +28,7 @@ lake env lean --run test/SyncIG.lean
 lake env lean --run test/Sync.lean
 lake env lean --run test/Choices.lean
 lake env lean --run test/Meet.lean
+lake env lean --run test/Transducer.lean
 python3 scripts/sync_cli.py
 python3 scripts/audit.py
 lake build indexed_checks
